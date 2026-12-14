@@ -1,0 +1,17 @@
+# Analysis environment (versions used to produce the report tables, Dec 2026)
+name: svar
+channels: [conda-forge]
+dependencies:
+  - python=3.13
+  - numpy=2.5
+  - scipy=1.18
+  - pandas=3.0
+  - matplotlib=3.11
+  - scikit-image=0.26
+  - tifffile
+  - networkx
+  - pytest
+  - pip
+  - pip:
+      - colour-science==0.4.7
+      - skan==0.13.1

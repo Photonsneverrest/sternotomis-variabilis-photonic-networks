@@ -1,0 +1,279 @@
+{
+  "input": {
+    "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Periodic_UnitCells\\SHU4000_Multicolour_Corrected\\03_CANDIDATE_GEOMETRIES\\selected_multicolour_20261202_111636\\Yellow_cfg0000\\sphere_air\\unit_cell.tif",
+    "sha256": "536d2586dbf385c77e4b6ad007223c836208e3f3f8e8ab9e4ea9c051fb2ca219",
+    "shape_zyx": [
+      268,
+      268,
+      268
+    ],
+    "solid_fraction": 0.3700645836588942
+  },
+  "source_metadata": {
+    "created_utc": "2026-12-02T16:16:52.700059+00:00",
+    "display_colour": "Yellow",
+    "target_sample": "Yellow",
+    "config": 0,
+    "phase_mode": "sphere_air",
+    "label_255": "continuous beetle material matrix",
+    "label_0": "spherical air voids",
+    "solid_value_for_pipeline": 255,
+    "solid_material": "tabulated",
+    "fluid_material": "fixed air",
+    "environment": "air",
+    "scale_um_per_source_unit": 0.3380369736294569,
+    "scale_policy": "iterative fitted voxel peak matching",
+    "tomography_peak_fit_mu_rad_per_um": 20.084468042849213,
+    "candidate_peak_fit": {
+      "model": "gaussian",
+      "mu": 20.062129529449894,
+      "mu_se": 0.10106250861675836,
+      "fwhm": 3.1813602375934593,
+      "aic": -241.34527619059398,
+      "rmse": 6.333160860910413e-05
+    },
+    "peak_deviation_percent": -0.11122282826541152,
+    "source_radius": 0.5318028332043119,
+    "physical_radius_nm": 179.76902030395644,
+    "sphere_union_fraction": 0.6299354434013367,
+    "label_255_fraction": 0.3700645836588942,
+    "shape_zyx": [
+      268,
+      268,
+      268
+    ],
+    "voxel_nm_xyz": [
+      20.022397296802094,
+      20.022397296802094,
+      20.022397296802094
+    ],
+    "cell_um_xyz": [
+      5.366002475542961,
+      5.366002475542961,
+      5.366002475542961
+    ],
+    "coordinates": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SamDawley_ReferenceStructures\\N_4000\\3D_SHU_0.002_0.63_4000_Success__0000.txt",
+    "coordinates_sha256": "a8b34a3271b10e526e3b2bfe3c418f21051b6d5a702a33dba1656eeeecbc8041",
+    "tomography": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectralDensity_Results\\Voxel126A\\Yellow\\spectral_density_radial.csv",
+    "tomography_sha256": "135efec3c3f40fb729ca4e1af20d844e8f52eff92e6826a003427a9f0d22e209",
+    "ri_file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\OpticalComputations\\RI_Y.txt",
+    "ri_sha256": "9786e50522c61068dee333da0d88b29e4fd54f44bd953aea67648fd96507d213",
+    "unit_cell_sha256": "536d2586dbf385c77e4b6ad007223c836208e3f3f8e8ab9e4ea9c051fb2ca219",
+    "iteration_history": [
+      {
+        "iteration": 1,
+        "scale": 0.34488231081958776,
+        "selected_fit": {
+          "model": "gaussian",
+          "mu": 19.615983849319342,
+          "mu_se": 0.07946799666088865,
+          "fwhm": 3.190338637516856,
+          "aic": -246.56999608177438,
+          "rmse": 5.180226041084383e-05
+        },
+        "all_fits": [
+          {
+            "model": "gaussian",
+            "mu": 19.615983849319342,
+            "mu_se": 0.07946799666088865,
+            "fwhm": 3.190338637516856,
+            "aic": -246.56999608177438,
+            "rmse": 5.180226041084383e-05
+          },
+          {
+            "model": "lorentzian",
+            "mu": 19.624388749944774,
+            "mu_se": 0.10159323790646695,
+            "fwhm": 3.2424752405549255,
+            "aic": -240.66706843347808,
+            "rmse": 6.500534286034005e-05
+          },
+          {
+            "model": "voigt",
+            "mu": 19.61718982539784,
+            "mu_se": 0.08808062984944197,
+            "fwhm": 3.1997702692193726,
+            "aic": -244.1449651899577,
+            "rmse": 5.265604925340823e-05
+          }
+        ],
+        "peak_deviation_percent": -2.3325695882528863,
+        "shape_xyz": [
+          274,
+          274,
+          274
+        ],
+        "voxel_nm_xyz": [
+          19.980530766832285,
+          19.980530766832285,
+          19.980530766832285
+        ]
+      },
+      {
+        "iteration": 2,
+        "scale": 0.33683769092214627,
+        "selected_fit": {
+          "model": "lorentzian",
+          "mu": 20.155977128258808,
+          "mu_se": 0.08820347335904595,
+          "fwhm": 3.2999953503472286,
+          "aic": -245.309769365442,
+          "rmse": 5.437497577594099e-05
+        },
+        "all_fits": [
+          {
+            "model": "gaussian",
+            "mu": 20.122237714462205,
+            "mu_se": 0.09028137756968754,
+            "fwhm": 3.2850070011019756,
+            "aic": -244.76069207195673,
+            "rmse": 5.553549697002589e-05
+          },
+          {
+            "model": "lorentzian",
+            "mu": 20.155977128258808,
+            "mu_se": 0.08820347335904595,
+            "fwhm": 3.2999953503472286,
+            "aic": -245.309769365442,
+            "rmse": 5.437497577594099e-05
+          },
+          {
+            "model": "voigt",
+            "mu": 20.144384639731754,
+            "mu_se": 0.09282961370150142,
+            "fwhm": 3.2932511883013267,
+            "aic": -243.81320556831838,
+            "rmse": 5.3332244622484755e-05
+          }
+        ],
+        "peak_deviation_percent": 0.35604171968623977,
+        "shape_xyz": [
+          267,
+          267,
+          267
+        ],
+        "voxel_nm_xyz": [
+          20.026086326706587,
+          20.026086326706587,
+          20.026086326706587
+        ]
+      },
+      {
+        "iteration": 3,
+        "scale": 0.3380369736294569,
+        "selected_fit": {
+          "model": "gaussian",
+          "mu": 20.062129529449894,
+          "mu_se": 0.10106250861675836,
+          "fwhm": 3.1813602375934593,
+          "aic": -241.34527619059398,
+          "rmse": 6.333160860910413e-05
+        },
+        "all_fits": [
+          {
+            "model": "gaussian",
+            "mu": 20.062129529449894,
+            "mu_se": 0.10106250861675836,
+            "fwhm": 3.1813602375934593,
+            "aic": -241.34527619059398,
+            "rmse": 6.333160860910413e-05
+          },
+          {
+            "model": "lorentzian",
+            "mu": 20.105704607289756,
+            "mu_se": 0.10202389038286698,
+            "fwhm": 3.141786275781806,
+            "aic": -240.69224102678191,
+            "rmse": 6.494243666131854e-05
+          },
+          {
+            "model": "voigt",
+            "mu": 20.079585424068785,
+            "mu_se": 0.10686922653040291,
+            "fwhm": 3.1750276264055106,
+            "aic": -239.67584736975266,
+            "rmse": 6.253149029106212e-05
+          }
+        ],
+        "peak_deviation_percent": -0.11122282826541152,
+        "shape_xyz": [
+          268,
+          268,
+          268
+        ],
+        "voxel_nm_xyz": [
+          20.022397296802094,
+          20.022397296802094,
+          20.022397296802094
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "cell_um_xyz": [
+      5.3660024755429605,
+      5.3660024755429605,
+      5.3660024755429605
+    ],
+    "slab_y_periods": 1,
+    "slab_thickness_um": 5.3660024755429605,
+    "source_y_um": 3.1830012377714803,
+    "reflection_monitor_y_um": 2.9330012377714803,
+    "transmission_monitor_y_um": -2.9330012377714803,
+    "boundary_x": "periodic",
+    "boundary_y": "absorber",
+    "boundary_z": "periodic"
+  },
+  "solid_material": {
+    "mode": "tabulated",
+    "file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\OpticalComputations\\RI_Y.txt",
+    "fit": {
+      "method": "proven reciprocal-NA FastDispersionFitter procedure",
+      "fit_range_mode": "monitor",
+      "fit_interval_nm": [
+        365.0,
+        950.0
+      ],
+      "weighted_rms": 0.0001302034892227783,
+      "pole_count": 2,
+      "n_rmse": 0.0005096923626647637,
+      "k_rmse": 3.999767587855151e-06,
+      "n_max_abs_error": 0.003403271952022724,
+      "k_max_abs_error": 1.100208598878074e-05,
+      "minimum_imaginary_permittivity": 0.0002631567497811472,
+      "passive_over_fit_band": true
+    },
+    "max_poles": 6,
+    "lossless": false
+  },
+  "fluid_material": {
+    "mode": "fixed",
+    "n": 1.0,
+    "lossless": true
+  },
+  "environment_n": 1.0,
+  "numerics": {
+    "grid_dl_nm": 20.0,
+    "run_time_ps": 20.0,
+    "shutoff": 0.0,
+    "absorbing_boundary": "absorber",
+    "pml_layers": 12,
+    "absorber_layers": 40,
+    "air_buffer_um": 1.0,
+    "polarizations": "both"
+  },
+  "physics": {
+    "illumination": "normal incidence -y infinite plane wave",
+    "periodic_axes": [
+      "x",
+      "z"
+    ],
+    "finite_axis": "y",
+    "R": "reference-subtracted net flux above slab / incident reference flux",
+    "T": "sample flux below slab / reference flux below slab",
+    "A": "1-R-T",
+    "NA_limitation": "none; total power per periodic cell"
+  },
+  "python": "3.11.18",
+  "tidy3d": "2.12.0"
+}

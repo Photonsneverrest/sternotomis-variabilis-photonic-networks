@@ -1,0 +1,140 @@
+{
+  "input": {
+    "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\UD_SHU_DB_chi_screen\\periodic_chi0.25_phiFolder0.35_idx01259_DB\\unit_cell.tif",
+    "sha256": "7ea5771d12d6dd89c33a078fce016c051628bfb652da8069ca717753b2e9c197",
+    "shape_zyx": [
+      93,
+      93,
+      93
+    ],
+    "solid_fraction": 0.3866405091271662
+  },
+  "source_metadata": {
+    "source": {
+      "center_file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SamDawley_ReferenceStructures\\ud_shu_configurations\\ud_shu_chi0.25_phi0.35\\harvest-chi0.25-phi0.35_idx01259.txt",
+      "chi": 0.25,
+      "phi_folder": 0.35,
+      "index": 1259,
+      "N": 100
+    },
+    "target": {
+      "sample": "DB",
+      "solid_volume_fraction": 0.3866401920100691,
+      "peak_k_rad_per_um": 19.397647146996803,
+      "peak_structural_length_nm": 323.91481603748866
+    },
+    "peak_matching": {
+      "basis": "spectral-density",
+      "q_peak_dimensionless": 4.880731062222277,
+      "length_dimensionless": 1.2873451184009201,
+      "scale_um_per_unit": 0.25161459146234266,
+      "physical_peak_k_rad_per_um": 19.397647146996803,
+      "physical_peak_length_nm": 323.91481603748866
+    },
+    "periodic_cell": {
+      "periodic_axes_original": [
+        "x",
+        "y",
+        "z"
+      ],
+      "fdtd_periodic_axes": [
+        "x",
+        "z"
+      ],
+      "finite_slab_axis": "y",
+      "cell_um_xyz": [
+        1.167891478105651,
+        1.167891478105651,
+        1.167891478105651
+      ],
+      "shape_zyx": [
+        93,
+        93,
+        93
+      ],
+      "voxel_nm_xyz": [
+        12.557972882856465,
+        12.557972882856465,
+        12.557972882856465
+      ],
+      "target_voxel_nm": 12.6,
+      "solid_fraction": 0.3866405091271662,
+      "target_solid_fraction": 0.3866401920100691,
+      "sphere_radius_nm_analytic": 113.71260768218866,
+      "sphere_radius_nm_voxel_threshold": 113.70879700364011,
+      "boundary_wrapping": "minimum-image periodic distance; no cropped-sphere artifact inside unit cell"
+    },
+    "fdtd": {
+      "y_periods": 2,
+      "slab_thickness_um": 2.335782956211302,
+      "interpretation": "Infinite periodic array in x,z; finite slab of integer cells in y; normal incidence along -y."
+    }
+  },
+  "geometry": {
+    "cell_um_xyz": [
+      1.1678914781097,
+      7.0073488686582,
+      1.1678914781097
+    ],
+    "slab_y_periods": 6,
+    "slab_thickness_um": 7.0073488686582,
+    "source_y_um": 4.0036744343291,
+    "reflection_monitor_y_um": 3.7536744343291,
+    "transmission_monitor_y_um": -3.7536744343291,
+    "boundary_x": "periodic",
+    "boundary_y": "absorber",
+    "boundary_z": "periodic"
+  },
+  "solid_material": {
+    "mode": "tabulated",
+    "file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\OpticalComputations\\RI_DB.txt",
+    "fit": {
+      "method": "proven reciprocal-NA FastDispersionFitter procedure",
+      "fit_range_mode": "monitor",
+      "fit_interval_nm": [
+        365.0,
+        950.0
+      ],
+      "weighted_rms": 0.00022328597015146412,
+      "pole_count": 2,
+      "n_rmse": 0.000623426790904606,
+      "k_rmse": 2.5392461865126118e-05,
+      "n_max_abs_error": 0.0028205660708870983,
+      "k_max_abs_error": 8.848139945031794e-05,
+      "minimum_imaginary_permittivity": 0.0011687930311787948,
+      "passive_over_fit_band": true
+    },
+    "max_poles": 6,
+    "lossless": false
+  },
+  "fluid_material": {
+    "mode": "fixed",
+    "n": 1.0,
+    "lossless": true
+  },
+  "environment_n": 1.0,
+  "numerics": {
+    "grid_dl_nm": 20.0,
+    "run_time_ps": 20.0,
+    "shutoff": 0.0,
+    "absorbing_boundary": "absorber",
+    "pml_layers": 12,
+    "absorber_layers": 40,
+    "air_buffer_um": 1.0,
+    "polarizations": "both"
+  },
+  "physics": {
+    "illumination": "normal incidence -y infinite plane wave",
+    "periodic_axes": [
+      "x",
+      "z"
+    ],
+    "finite_axis": "y",
+    "R": "reference-subtracted net flux above slab / incident reference flux",
+    "T": "sample flux below slab / reference flux below slab",
+    "A": "1-R-T",
+    "NA_limitation": "none; total power per periodic cell"
+  },
+  "python": "3.11.14",
+  "tidy3d": "2.12.0"
+}

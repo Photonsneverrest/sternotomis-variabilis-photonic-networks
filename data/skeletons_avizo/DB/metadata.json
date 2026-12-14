@@ -1,0 +1,128 @@
+{
+  "input": {
+    "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\Skeletons\\DB_PrunedSkeleton100nm.xlsx",
+    "sha256": "764af51cbb6374e147e246c39935f460ec2724bdf074d2c3ba44c256ca6722c4",
+    "workbook_sheets": [
+      "Nodes",
+      "Points",
+      "Segments"
+    ]
+  },
+  "representation": {
+    "description": "Capsule-like strut network from Euclidean distance to a densely sampled centerline.",
+    "node_junction_model": "Overlapping strut capsules merge automatically; no separate oversized node spheres.",
+    "fill_construction": "uniform-radius core plus deterministic partial tied boundary shell",
+    "fill_mode": "exact",
+    "boundary_radius_nm": 61.644140029689765,
+    "nominal_diameter_nm": 123.28828005937953,
+    "target_solid_fill_fraction": 0.38664019201006916,
+    "target_fill_source": {
+      "mode": "analysis_metadata",
+      "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectralDensity_Results\\Voxel126A\\DB\\analysis_metadata.json",
+      "sha256": "42327c4bb827d4adf0f0e90b3520fc5e2ab55c4133c35c911d3b4fce6c579b5f",
+      "sample": "DB",
+      "json_key": "solid_volume_fraction"
+    },
+    "achieved_solid_fill_fraction": 0.3866402003054794,
+    "absolute_fill_error": 8.295410247605162e-09,
+    "fill_fraction_denominator": "all voxels in the selected simulation bounds"
+  },
+  "grid": {
+    "array_axis_order": "zyx",
+    "shape_zyx": [
+      338,
+      205,
+      384
+    ],
+    "shape_xyz": [
+      384,
+      205,
+      338
+    ],
+    "voxel_size_nm_xyz": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "origin_nm_xyz": [
+      6135.598633,
+      3318.848633,
+      19.57725525
+    ],
+    "upper_bound_nm_xyz": [
+      9975.598633,
+      5368.848633,
+      3399.57725525
+    ],
+    "physical_size_nm_xyz": [
+      3840.0,
+      2049.9999999999995,
+      3380.0
+    ],
+    "bounds_mode": "automatic_skeleton_bounds_plus_padding",
+    "padding_nm": 0.0,
+    "solid_voxel_count": 10287475,
+    "total_voxel_count": 26607360,
+    "export_inverted": false,
+    "export_solid_value": 1
+  },
+  "skeleton_validation": {
+    "node_count": 2388,
+    "point_count": 9470,
+    "segment_count": 4735,
+    "self_loop_count": 0,
+    "duplicate_node_pair_count": 0,
+    "graph_component_count": 1,
+    "graph_component_sizes_descending": [
+      2388
+    ],
+    "isolated_node_count": 0,
+    "reported_coordination_mismatch_count": 0,
+    "reported_coordination_mismatch_examples": [],
+    "endpoint_error_sum_nm_max": 0.0,
+    "segment_length_nm": {
+      "min": 100.0146904812093,
+      "median": 243.10240304028594,
+      "mean": 235.37051113413395,
+      "max": 608.6049620698142,
+      "total": 1114479.3702201243
+    },
+    "degree_computed": {
+      "min": 1,
+      "median": 4.0,
+      "mean": 3.9656616415410384,
+      "max": 15
+    }
+  },
+  "voxelization_diagnostics": {
+    "centerline_voxel_count": 136570,
+    "sampled_centerline_point_count_before_deduplication": 325519,
+    "sampled_points_outside_bounds": 35,
+    "centerline_step_fraction_of_voxel": 0.35,
+    "binary_connected_component_count_26_neighbor": 1,
+    "voxel_face_surface_area_nm2": 382369400.0
+  },
+  "search": {
+    "radius_min_nm": 0.0,
+    "radius_max_nm_requested": null,
+    "fill_tolerance": 0.0005,
+    "radius_tolerance_nm": 0.05,
+    "iterations": 4,
+    "exact_shell_diagnostics": {
+      "target_voxel_count_rounded": 10287475,
+      "selected_voxel_count": 10287475,
+      "threshold_radius_nm": 61.644140029689765,
+      "strictly_inside_voxel_count": 10068748,
+      "tied_boundary_shell_voxel_count": 339946,
+      "selected_boundary_shell_voxel_count": 218727,
+      "selected_boundary_shell_fraction": 0.6434168956245992,
+      "discrete_fill_quantum": 3.758358589503055e-08
+    },
+    "shell_seed": 0
+  },
+  "runtime_seconds": 9.459949493408203,
+  "software": {
+    "python": "3.12.15",
+    "numpy": "1.26.4"
+  }
+}

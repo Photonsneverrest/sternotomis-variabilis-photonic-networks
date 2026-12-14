@@ -1,0 +1,183 @@
+{
+  "input": {
+    "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\UD_SHU_exact_complement_four_beetles_chi035_yp6\\Yellow_exact_complement\\unit_cell.tif",
+    "sha256": "38f1e5417e94073f6dc23f083adbbef91a733252f1611c9b950faa684e6f40a3",
+    "shape_zyx": [
+      116,
+      116,
+      116
+    ],
+    "solid_fraction": 0.730392671901267
+  },
+  "source_metadata": {
+    "input": {
+      "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\UD_SHU_exact_complement_four_beetles_chi035_yp6\\Yellow_exact_complement\\unit_cell.tif",
+      "sha256": "38f1e5417e94073f6dc23f083adbbef91a733252f1611c9b950faa684e6f40a3",
+      "shape_zyx": [
+        116,
+        116,
+        116
+      ],
+      "solid_fraction": 0.730392671901267,
+      "voxel_nm_xyz": [
+        12.554082578979374,
+        12.554082578979374,
+        12.554082578979374
+      ],
+      "solid_value": 255
+    },
+    "phase_inversion": {
+      "operation": "exact binary complement; no dilation, erosion, or rescaling",
+      "source_tif": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\UD_SHU_exact_complement_four_beetles_chi035_yp6\\Yellow_direct_spheres\\periodic_chi0.35_phi0.27_idx01245_Yellow\\unit_cell.tif",
+      "source_metadata": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\UD_SHU_exact_complement_four_beetles_chi035_yp6\\Yellow_direct_spheres\\periodic_chi0.35_phi0.27_idx01245_Yellow\\metadata.json",
+      "input_sphere_fraction": 0.26960732809873306,
+      "output_material_fraction": 0.730392671901267,
+      "identity": "output_material_fraction = 1 - input_sphere_fraction",
+      "physical_interpretation": "former UD-SHU spheres are air pores; former void is dispersive beetle material"
+    },
+    "periodic_cell": {
+      "shape_zyx": [
+        116,
+        116,
+        116
+      ],
+      "voxel_nm_xyz": [
+        12.554082578979374,
+        12.554082578979374,
+        12.554082578979374
+      ],
+      "solid_fraction": 0.730392671901267,
+      "fdtd_periodic_axes": [
+        "x",
+        "z"
+      ],
+      "finite_slab_axis": "y"
+    },
+    "source_metadata": {
+      "source": {
+        "center_file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SamDawley_ReferenceStructures\\ud_shu_configurations\\ud_shu_chi0.35_phi0.25\\harvest-chi0.35-phi0.25_idx01245.txt",
+        "sha256": "0ad2fe046273c7b43d09d338b3302fa3eccadd07c74357aab1846d8c94ae9a79",
+        "chi": 0.35,
+        "phi_folder": 0.25,
+        "index": 1245,
+        "N": 100
+      },
+      "target": {
+        "sample": "Yellow",
+        "target_solid_fraction": 0.2696078997721348,
+        "target_peak_k_rad_per_um": 19.415537222467485,
+        "target_peak_length_nm": 323.6163509248016
+      },
+      "peak_matching": {
+        "basis": "spectral-density proxy S(q)|F(qR)|^2",
+        "q_peak_dimensionless": 6.091520575358852,
+        "scale_um_per_unit": 0.31374463171226596,
+        "physical_peak_k_rad_per_um": 19.415537222467485
+      },
+      "periodic_cell": {
+        "periodic_axes_original": [
+          "x",
+          "y",
+          "z"
+        ],
+        "fdtd_periodic_axes": [
+          "x",
+          "z"
+        ],
+        "finite_slab_axis": "y",
+        "cell_um_xyz": [
+          1.4562735791616075,
+          1.4562735791616075,
+          1.4562735791616075
+        ],
+        "shape_zyx": [
+          116,
+          116,
+          116
+        ],
+        "voxel_nm_xyz": [
+          12.554082578979374,
+          12.554082578979374,
+          12.554082578979374
+        ],
+        "target_voxel_nm": 12.6,
+        "solid_fraction": 0.26960732809873306,
+        "target_solid_fraction": 0.2696078997721348,
+        "sphere_radius_nm_analytic": 125.73542042067575,
+        "boundary_wrapping": "minimum-image periodic distance"
+      },
+      "fdtd": {
+        "y_periods": 6,
+        "slab_thickness_um": 8.737641474969646
+      }
+    },
+    "sample_name": "Yellow_chi035_spherephi0.269608_complement_yp6"
+  },
+  "geometry": {
+    "cell_um_xyz": [
+      1.4562735791616075,
+      8.737641474969644,
+      1.4562735791616075
+    ],
+    "slab_y_periods": 6,
+    "slab_thickness_um": 8.737641474969644,
+    "source_y_um": 4.868820737484822,
+    "reflection_monitor_y_um": 4.618820737484822,
+    "transmission_monitor_y_um": -4.618820737484822,
+    "boundary_x": "periodic",
+    "boundary_y": "absorber",
+    "boundary_z": "periodic"
+  },
+  "solid_material": {
+    "mode": "tabulated",
+    "file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\OpticalComputations\\RI_Y.txt",
+    "fit": {
+      "method": "proven reciprocal-NA FastDispersionFitter procedure",
+      "fit_range_mode": "monitor",
+      "fit_interval_nm": [
+        365.0,
+        950.0
+      ],
+      "weighted_rms": 0.0001302034892228341,
+      "pole_count": 2,
+      "n_rmse": 0.0005096923626649627,
+      "k_rmse": 3.999767587883971e-06,
+      "n_max_abs_error": 0.003403271952022502,
+      "k_max_abs_error": 1.1002085988424254e-05,
+      "minimum_imaginary_permittivity": 0.00026315674978159327,
+      "passive_over_fit_band": true
+    },
+    "max_poles": 6,
+    "lossless": false
+  },
+  "fluid_material": {
+    "mode": "fixed",
+    "n": 1.0,
+    "lossless": true
+  },
+  "environment_n": 1.0,
+  "numerics": {
+    "grid_dl_nm": 20.0,
+    "run_time_ps": 20.0,
+    "shutoff": 0.0,
+    "absorbing_boundary": "absorber",
+    "pml_layers": 12,
+    "absorber_layers": 40,
+    "air_buffer_um": 1.0,
+    "polarizations": "both"
+  },
+  "physics": {
+    "illumination": "normal incidence -y infinite plane wave",
+    "periodic_axes": [
+      "x",
+      "z"
+    ],
+    "finite_axis": "y",
+    "R": "reference-subtracted net flux above slab / incident reference flux",
+    "T": "sample flux below slab / reference flux below slab",
+    "A": "1-R-T",
+    "NA_limitation": "none; total power per periodic cell"
+  },
+  "python": "3.11.14",
+  "tidy3d": "2.12.0"
+}

@@ -1,0 +1,10 @@
+numpy>=2.5,<2.6
+scipy>=1.18,<1.19
+pandas>=3.0,<3.1
+matplotlib>=3.11,<3.12
+scikit-image==0.26.0
+tifffile
+networkx
+colour-science==0.4.7
+skan==0.13.1
+pytest

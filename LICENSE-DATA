@@ -1,0 +1,9 @@
+The contents of data/, results/ and report/ (except third-party material noted
+below) are licensed under the Creative Commons Attribution 4.0 International
+licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Third-party material:
+- report/figures/SternotomisVariabilis.jpg: photograph by Colin Hutton; not covered
+  by CC BY 4.0 unless the photographer grants it. Remove it before making the
+  repository public if no permission has been obtained.
+- data/measured/: microspectrophotometry by V. Bauernfeind.

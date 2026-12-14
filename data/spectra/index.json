@@ -1,0 +1,194 @@
+[
+ {
+  "family": "Tomography",
+  "colour": "Blue",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/TabulatedSolid_air_126scaled/DG_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Tomography, chitin n,k",
+  "colour": "Blue",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/Chitin_AirVoid_126scaled/DG__Chitin_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Blue",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_Skeletons_gscale_126/DG_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Blue",
+  "file": "../fdtd/MRJ_inverse_other_beetles_idx0000/DarkGreen/FDTD_results/MRJ_inverse_jammed_idx0000_DarkGreen_yp1_d25_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Blue",
+  "file": "../fdtd/FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/07_FDTD_RESULTS/selected_multicolour_20261202_111636/Blue_cfg0000_sphere_air_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Blue",
+  "file": "../fdtd/MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/03_FDTD/P6_G128_DarkGreen_indep_v2scale_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Blue",
+  "file": "../fdtd/UD_SHU_exact_complement_four_beetles_chi035_yp6/FDTD_results/DarkGreen_chi035_spherephi0.410843_complement_yp6_yp6_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Measured (100x)",
+  "colour": "Blue",
+  "file": "../measured/microspectrophotometry_100x/darkgreen_100x_average_std.csv",
+  "column": "mean_reflectance"
+ },
+ {
+  "family": "Tomography",
+  "colour": "Green",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/TabulatedSolid_air_126scaled/T_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Tomography, chitin n,k",
+  "colour": "Green",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/Chitin_AirVoid_126scaled/T__Chitin_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Green",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_Skeletons_gscale_126/T_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Green",
+  "file": "../fdtd/MRJ_inverse_other_beetles_idx0000/Turquoise/FDTD_results/MRJ_inverse_jammed_idx0000_Turquoise_yp1_d25_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Green",
+  "file": "../fdtd/FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/07_FDTD_RESULTS/selected_multicolour_20261202_111636/Green_cfg0000_sphere_air_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Green",
+  "file": "../fdtd/MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/03_FDTD/P6_G128_Turquoise_indep_v2scale_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Green",
+  "file": "../fdtd/UD_SHU_exact_complement_four_beetles_chi035_yp6/FDTD_results/Turquoise_chi035_spherephi0.368470_complement_yp6_yp6_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Measured (100x)",
+  "colour": "Green",
+  "file": "../measured/microspectrophotometry_100x/turquoise_100x_average_std.csv",
+  "column": "mean_reflectance"
+ },
+ {
+  "family": "Tomography",
+  "colour": "Yellow",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/TabulatedSolid_air_126scaled/Y_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Tomography, chitin n,k",
+  "colour": "Yellow",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/Chitin_AirVoid_126scaled/Y__Chitin_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Yellow",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_Skeletons_gscale_126/Y_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Yellow",
+  "file": "../fdtd/MRJ_inverse_other_beetles_idx0000/Yellow/FDTD_results/MRJ_inverse_jammed_idx0000_Yellow_yp1_d25_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Yellow",
+  "file": "../fdtd/FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/07_FDTD_RESULTS/selected_multicolour_20261202_111636/Yellow_cfg0000_sphere_air_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Yellow",
+  "file": "../fdtd/MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/03_FDTD/P6_G128_Yellow_indep_v2scale_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Yellow",
+  "file": "../fdtd/UD_SHU_exact_complement_four_beetles_chi035_yp6/FDTD_results/Yellow_chi035_spherephi0.269608_complement_yp6_yp6_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Measured (100x)",
+  "colour": "Yellow",
+  "file": "../measured/microspectrophotometry_100x/yellow_100x_average_std.csv",
+  "column": "mean_reflectance"
+ },
+ {
+  "family": "Tomography",
+  "colour": "Orange",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/TabulatedSolid_air_126scaled/DB_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Tomography, chitin n,k",
+  "colour": "Orange",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_gscale_126/Chitin_AirVoid_126scaled/DB_Chitin_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Orange",
+  "file": "../fdtd/FDTD_Reciprocal_NA/SVariabilis_Skeletons_gscale_126/DB_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6/processed/spectra.csv",
+  "column": "r_na_unpolarized"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Orange",
+  "file": "../fdtd/MRJ_inverse_DB_jammed_idx0000/FDTD_results/MRJ_inverse_jammed_idx0000_DB_yp1_d25_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Orange",
+  "file": "../fdtd/FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/07_FDTD_RESULTS/Orange_cfg0000_two_phase_modes_d20_t20_20261201_154152/Orange_cfg0000_sphere_air_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Orange",
+  "file": "../fdtd/MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/03_FDTD/P6_G128_DB_indep_v2scale_yp1_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Orange",
+  "file": "../fdtd/UD_SHU_exact_complement_four_beetles_chi035_yp6/FDTD_results/DB_chi035_spherephi0.3866401920_complement_yp6_yp6_d20_t20/processed/spectra.csv",
+  "column": "R_unpolarized"
+ },
+ {
+  "family": "Measured (100x)",
+  "colour": "Orange",
+  "file": "../measured/microspectrophotometry_100x/orange_100x_average_std.csv",
+  "column": "mean_reflectance"
+ }
+]

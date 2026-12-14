@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Optically equivalent model microstructures for the photonic networks of Sternotomis variabilis: data, code and report"
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+authors:
+  - family-names: Schwarz
+    given-names: Rocca
+    affiliation: "Princeton University; Adolphe Merkle Institute, University of Fribourg"
+  - family-names: Dawley
+    given-names: Sam
+    affiliation: "Princeton University"
+repository-code: "https://github.com/OWNER/sternotomis-variabilis-photonic-networks"
+keywords: [structural colour, photonic glass, hyperuniformity, stealthy hyperuniform, Minkowski functionals, FDTD, longhorn beetle]

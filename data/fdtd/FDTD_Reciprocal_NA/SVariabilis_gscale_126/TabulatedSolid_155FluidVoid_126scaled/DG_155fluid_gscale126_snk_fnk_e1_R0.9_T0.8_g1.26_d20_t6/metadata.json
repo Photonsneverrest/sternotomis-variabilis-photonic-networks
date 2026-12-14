@@ -1,0 +1,104 @@
+{
+  "input": {
+    "unique_values": [
+      0,
+      255
+    ],
+    "number_of_unique_values": 2,
+    "chosen_solid_value": 255,
+    "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\DarkGreen.tif",
+    "sha256": "82171eef966788c307e5ce77545e83b33b67dd932d6f4d94e9c449be764a45cc",
+    "input_order": "zyx",
+    "shape_zyx": [
+      258,
+      150,
+      290
+    ],
+    "solid_fraction": 0.41084291187739463,
+    "invert_phase": false
+  },
+  "geometry_scaling": {
+    "mode": "isotropic_physical_voxel_pitch",
+    "factor": 1.26,
+    "original_voxel_size_nm_xyz": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "scaled_voxel_size_nm_xyz": [
+      12.6,
+      12.6,
+      12.6
+    ],
+    "array_shape_zyx": [
+      258,
+      150,
+      290
+    ],
+    "solid_fraction_unchanged": 0.41084291187739463,
+    "description": "All physical lengths are multiplied by the factor through the x/y/z voxel pitch; the binary array is not resampled."
+  },
+  "physical_size_um_xyz": [
+    3.654,
+    1.8900000000000001,
+    3.2508
+  ],
+  "solid_material": {
+    "mode": "tabulated",
+    "file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\OpticalComputations\\RI_DG.txt",
+    "rms": 0.00027424942779519695,
+    "max_poles": 6
+  },
+  "fluid_material": {
+    "mode": "tabulated",
+    "file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\OpticalComputations\\Transmission\\ri_fluid_155_tabulated.txt",
+    "rms": 8.248553258063985e-06,
+    "max_poles": 6,
+    "description": "Material assigned only to void voxels inside the finite tomography box"
+  },
+  "environment_material": {
+    "mode": "fixed",
+    "n": 1.0,
+    "description": "External homogeneous environment surrounding the finite tomography box"
+  },
+  "configuration": {
+    "voxel_x_um": 0.0126,
+    "voxel_y_um": 0.0126,
+    "voxel_z_um": 0.0126,
+    "grid_dl_um": 0.02,
+    "run_time_s": 6e-12,
+    "shutoff": 1e-06,
+    "wavelength_min_um": 0.365,
+    "wavelength_max_um": 0.95,
+    "source_min_um": 0.319,
+    "source_max_um": 1.0,
+    "n_wavelengths": 150,
+    "report_min_nm": 365.0,
+    "report_max_nm": 950.0,
+    "n_solid": 1.56,
+    "n_fluid": 1.0,
+    "n_environment": 1.0,
+    "lateral_air_um": 0.85,
+    "normal_air_um": 1.0,
+    "tfsf_lateral_margin_um": 0.16,
+    "tfsf_normal_margin_um": 0.42,
+    "total_projection_margin_um": 0.08,
+    "external_projection_margin_um": 0.2,
+    "scattering_box_margin_um": 0.3,
+    "incident_gap_um": 0.16,
+    "transmission_gap_um": 0.16,
+    "reflection_na": 0.9,
+    "transmission_na": 0.8,
+    "theta_step_deg": 2.0,
+    "phi_step_deg": 4.0,
+    "projection_distance_um": 1000.0,
+    "projection_interval": 2
+  },
+  "reciprocal_interpretation": {
+    "source": "normal incidence -y",
+    "reflection": "external scattered projection, +y cone",
+    "transmission": "internal total-field projection, -y cone"
+  },
+  "python": "3.11.14",
+  "tidy3d": "2.12.0"
+}

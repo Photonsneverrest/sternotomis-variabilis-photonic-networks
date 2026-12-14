@@ -1,0 +1,115 @@
+{
+  "panels": {
+    "Blue": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\DG_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Inverse\nMRJ FDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_other_beetles_idx0000\\DarkGreen\\FDTD_results\\MRJ_inverse_jammed_idx0000_DarkGreen_yp1_d25_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "UD-SHU sphere-air\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Periodic_UnitCells\\SHU4000_Multicolour_Corrected\\07_FDTD_RESULTS\\selected_multicolour_20261202_111636\\Blue_cfg0000_sphere_air_yp1_d20_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    },
+    "Green": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\T_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Inverse\nMRJ FDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_other_beetles_idx0000\\Turquoise\\FDTD_results\\MRJ_inverse_jammed_idx0000_Turquoise_yp1_d25_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "UD-SHU sphere-air\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Periodic_UnitCells\\SHU4000_Multicolour_Corrected\\07_FDTD_RESULTS\\selected_multicolour_20261202_111636\\Green_cfg0000_sphere_air_yp1_d20_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    },
+    "Yellow": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\Y_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Inverse\nMRJ FDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_other_beetles_idx0000\\Yellow\\FDTD_results\\MRJ_inverse_jammed_idx0000_Yellow_yp1_d25_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "UD-SHU sphere-air\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Periodic_UnitCells\\SHU4000_Multicolour_Corrected\\07_FDTD_RESULTS\\selected_multicolour_20261202_111636\\Yellow_cfg0000_sphere_air_yp1_d20_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    },
+    "Orange": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\DB_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Inverse\nMRJ FDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_DB_jammed_idx0000\\FDTD_results\\MRJ_inverse_jammed_idx0000_DB_yp1_d25_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "UD-SHU sphere-air\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Periodic_UnitCells\\SHU4000_Multicolour_Corrected\\07_FDTD_RESULTS\\Orange_cfg0000_two_phase_modes_d20_t20_20261201_154152\\Orange_cfg0000_sphere_air_yp1_d20_t20\\processed\\spectra.csv",
+        "peak": null,
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    }
+  },
+  "preset": "tomography-mrj-shu",
+  "axis": "lambda",
+  "x_limits": [
+    365.0,
+    950.0
+  ],
+  "normalization_range": null,
+  "created_utc": "2026-12-06T08:36:24.631788+00:00",
+  "script": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectraPlots\\plot_structural_colour_comparisons.py",
+  "python_executable": "C:\\Users\\SchwarzN\\AppData\\Local\\anaconda3\\envs\\p6_tidy3d_212\\python.exe",
+  "python_version": "3.11.18 | packaged by conda-forge | (main, Oct 26 2026, 11:29:07) [MSC v.1944 64 bit (AMD64)]",
+  "sample_order": [
+    "Blue",
+    "Green",
+    "Yellow",
+    "Orange"
+  ],
+  "colors": {
+    "Blue": "#36808A",
+    "Green": "#9BD4B0",
+    "Yellow": "#E5B700",
+    "Orange": "#C47429"
+  },
+  "line_width": 3.6,
+  "font_size": 17.0,
+  "legend_size": 13.0,
+  "output_files": [
+    "tomography-mrj-shu_lambda_absolute.png",
+    "tomography-mrj-shu_lambda_absolute.pdf",
+    "tomography-mrj-shu_lambda_absolute.svg"
+  ]
+}

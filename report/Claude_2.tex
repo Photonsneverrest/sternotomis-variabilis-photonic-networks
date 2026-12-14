@@ -1,0 +1,1144 @@
+% =====================================================================================
+%  Claude_2.tex  --  Intermediate research report for Prof. S. Torquato
+%  "Optically equivalent model microstructures for the photonic networks of
+%   Sternotomis variabilis longhorn beetles"
+%  Authors: Rocca Schwarz, Sam Dawley            Version: 13 December 2026
+%  (previous version kept as Claude_2_backup_20261213.tex)
+%
+%  COMPILATION (Overleaf): pdfLaTeX + Biber. Bibliography: references_report.bib
+%  (same folder). All figures are looked up in the folders listed in \graphicspath.
+%  ==> Upload every figure named in the comment blocks
+%        % FIGURE  : <absolute path of the file on the P6_Princeton drive>
+%        % SCRIPT  : <absolute path of the script that produced it>
+%      into  IntermediateReports/figures/  of the Overleaf project (same file name).
+%      A missing file is shown as a red placeholder that names the file.
+%  Root of all absolute paths below:
+%     ROOT = C:\Users\SchwarzN\OneDrive - Université de Fribourg\Institution\P6_Princeton
+%  New figures of this version (made 13 Dec 2026) are in
+%     ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\
+%  and were produced by
+%     ...\IntermediateReports\NewAnalysis_20261213\structural_colour_analysis_20261213.py
+%
+%  CONVENTIONS: notation of Torquato, Phys. Rep. 745, 1 (2018) [torquato2018]:
+%     phase 1 = solid (beetle material), phase 2 = void (air); volume fractions phi_1, phi_2;
+%     S(k) structure factor, chi_V(r) autocovariance, \tilde chi_V(k) spectral density,
+%     chi stealthiness parameter, k = |k| wavenumber (= scattering-vector magnitude q).
+%  Colour names (used everywhere): Blue = Dark Green (DG), Green = Turquoise (T),
+%     Yellow = Yellow (Y), Orange = Dark Brown (DB).
+%  \todo{...} marks information that only the authors can supply (\showtodosfalse hides it).
+% =====================================================================================
+\documentclass[11pt,aspectratio=43]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,multirow,makecell}
+\usepackage{siunitx}
+\sisetup{range-phrase=--,range-units=single}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.misc}
+\usepackage{appendixnumberbeamer}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=4,minbibnames=1,giveninits=true,doi=true,url=false,isbn=false]{biblatex}
+\IfFileExists{references_report.bib}{\addbibresource{references_report.bib}}{\addbibresource{IntermediateReports/references_report.bib}}
+\renewcommand*{\bibfont}{\scriptsize}
+\graphicspath{{figures/}{IntermediateReports/figures/}{./}{IntermediateReports/}{NewAnalysis_20261213/}}
+
+% ---------------- look: Sam Dawley's report (beamer default, Princeton orange bars) --------
+\definecolor{PUorange}{HTML}{E77500}
+\definecolor{keyred}{HTML}{D7191C}
+\definecolor{cBlue}{HTML}{36808A}\definecolor{cGreen}{HTML}{3F9A68}
+\definecolor{cYellow}{HTML}{C79A00}\definecolor{cOrange}{HTML}{C47429}
+\definecolor{linkcolor}{rgb}{0.5,0.1,0.1}
+\definecolor{urlcolor} {rgb}{0.1,0.1,0.5}
+\definecolor{citecolor}{rgb}{0.1,0.5,0.1}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=4mm,text margin right=4mm}
+\setbeamercolor{structure}{fg=PUorange}
+\setbeamercolor{frametitle}{fg=white,bg=PUorange}
+\setbeamercolor{block title}{fg=white,bg=PUorange}
+\setbeamercolor{block body}{fg=black,bg=PUorange!8}
+\setbeamercolor{alerted text}{fg=keyred}
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{section in toc}{\inserttocsection}
+\setbeamertemplate{subsection in toc}{\hspace{1.2em}\small\inserttocsubsection\par}
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamerfont{caption name}{size=\scriptsize}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=7.4mm,dp=1.3mm,leftskip=3mm]{frametitle}%
+  {\usebeamerfont{framesubtitle}\footnotesize\insertsectionhead\par}%
+  \vspace{0.1mm}{\normalsize\insertframetitle\par}\end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.8mm,dp=1.0mm,rightskip=3mm]{frametitle}%
+  \hfill\tiny\insertframenumber\,/\,\inserttotalframenumber\end{beamercolorbox}}
+\newcommand{\twocoltoc}[1][]{\footnotesize\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}\tableofcontents[sections={1-5},#1]\end{column}
+    \begin{column}{0.5\textwidth}\tableofcontents[sections={6-},#1]\end{column}\end{columns}}
+% (section contents slides: defined after the first section)
+\hypersetup{colorlinks=true,linkcolor=linkcolor,urlcolor=urlcolor,citecolor=citecolor,pdfborder={0 0 0}}
+% float placement (as requested; inert in beamer but harmless if the text is moved to an article)
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.95}
+\setcounter{topnumber}{2}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
+\renewcommand{\textfraction}{0.01}\renewcommand{\floatpagefraction}{0.9}
+
+% ---------------- cross references ---------------------------------------------------
+\usepackage{cleveref}
+\crefname{equation}{Eq.}{Eqs.}\crefname{figure}{Fig.}{Figs.}\crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}\crefname{subsection}{Sec.}{Secs.}
+\creflabelformat{equation}{(#2#1#3)}
+
+% ---------------- helpers --------------------------------------------------------------
+\newif\ifshowtodos \showtodostrue
+\newcommand{\todo}[1]{\ifshowtodos{\color{keyred}\itshape[TODO: #1]}\fi}
+\newcommand{\key}[1]{\textcolor{keyred}{#1}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0.2em}\setlength{\parskip}{0pt}}
+\makeatletter
+\newcommand{\figslot}[2]{\def\fs@found{}%
+  \@for\fs@dir:={figures/,IntermediateReports/figures/,./,NewAnalysis_20261213/}\do{\ifx\fs@found\@empty\IfFileExists{\fs@dir#2}{\edef\fs@found{\fs@dir#2}}{}\fi}%
+  \ifx\fs@found\@empty\fbox{\parbox[c][2.2cm][c]{0.85\linewidth}{\centering\color{keyred}\scriptsize FIGURE MISSING: upload\\\texttt{\detokenize{#2}}\\to IntermediateReports/figures/}}%
+  \else\includegraphics[#1]{\fs@found}\fi}
+\makeatother
+\newcommand{\cB}{\textcolor{cBlue}{\textbf{Blue}}}\newcommand{\cG}{\textcolor{cGreen}{\textbf{Green}}}
+\newcommand{\cY}{\textcolor{cYellow}{\textbf{Yellow}}}\newcommand{\cO}{\textcolor{cOrange}{\textbf{Orange}}}
+% notation (Torquato 2018)
+\newcommand{\dd}{\mathrm{d}}\newcommand{\ii}{\mathrm{i}}
+\newcommand{\vk}{\mathbf{k}}\newcommand{\vr}{\mathbf{r}}
+\newcommand{\chiV}{\chi_{_V}}\newcommand{\chiVt}{\tilde{\chi}_{_V}}
+\newcommand{\neff}{n_{\mathrm{eff}}}\newcommand{\kst}{{k^{\ast}}}\newcommand{\lst}{{\ell^{\ast}}}
+\newcommand{\EC}{\mathcal{X}}\newcommand{\dEoo}{\Delta E_{00}}
+
+% ---------------- title ------------------------------------------------------------------
+\title{Optically Equivalent Model Microstructures for the Disordered Photonic Networks of \emph{Sternotomis variabilis} Longhorn Beetles}
+\subtitle{Structural analysis, equivalent models and FDTD optics -- intermediate report}
+\author{Rocca Schwarz\inst{1,2} \and Sam Dawley\inst{1}}
+\institute{\inst{1}Princeton University, Princeton, NJ, USA\\[1pt]
+           \inst{2}Adolphe Merkle Institute, University of Fribourg, Fribourg, Switzerland}
+\date{Dated: December 13, 2026}
+
+\begin{document}
+% =====================================================================================
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}[noframenumbering]{Contents}
+  \twocoltoc
+\end{frame}
+
+% =====================================================================================
+\section{Introduction}\label{sec:intro}
+\AtBeginSection[]{\begin{frame}<beamer>[noframenumbering]{Contents}\twocoltoc[currentsection,hideothersubsections]\end{frame}}
+\subsection{Background, motivation and objectives}
+% =====================================================================================
+\begin{frame}[t]{Background, motivation and objectives}
+  \footnotesize
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.66\textwidth}
+  \begin{itemize}\tightlist
+    \item Beetles make \key{angle-independent structural colour} with disordered, bicontinuous chitin
+          networks \cite{kinoshita2008physics,dong2011optical,saranathan2015structural}; in \emph{Sternotomis}
+          they are amorphous and I-WP-like \cite{bauernfeind2023photonic}.
+    \item \emph{S.~variabilis} \cite{sternotominiAllard} has \cB, \cG, \cY{} and \cO{} scales on one specimen
+          (\cref{fig:beetle}): four networks differing in length scale, $\phi_1$ and absorption.
+    \item Stealthy hyperuniform media are candidates for designed isotropic photonics \cite{torquato2018,florescu2009,kim2020pnas}.
+  \end{itemize}
+  \begin{block}{Research questions}
+    \begin{enumerate}\tightlist
+      \item[Q1] Which structural descriptors set the beetle reflectance?
+      \item[Q2] Which model (inverse MRJ, (inverse) UD-SHU, UD-SHU minimal surface) is an \key{optical equivalent} of each scale?
+      \item[Q3] When does a disordered network give colour rather than white?
+    \end{enumerate}
+  \end{block}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \centering
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\SternotomisVariabilis.jpg
+      % SCRIPT  : none (photograph by Colin Hutton)
+      \figslot{width=\linewidth,height=0.55\textheight,keepaspectratio}{SternotomisVariabilis.jpg}
+      \caption{\emph{S.~variabilis} (photo: Colin Hutton).}\label{fig:beetle}
+    \end{figure}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Outline and conventions}
+\begin{frame}[t]{Outline: workflow and the question of each study}
+  \footnotesize\centering
+  \begin{tikzpicture}[node distance=6mm,
+      box/.style={draw=PUorange,rounded corners=2pt,fill=PUorange!8,align=center,minimum height=8mm,text width=16mm,font=\scriptsize},
+      mod/.style={box,draw=black!60,fill=black!5},
+      arr/.style={-{Stealth[length=1.6mm]},thick,PUorange}]
+    \node[box](fib){FIB-SEM tomo\-graphy (4 scales)};
+    \node[box,right=of fib](str){structure: $\chiVt(k)$, Minkowski, skeleton};
+    \node[mod,right=of str](mod){model micro\-structures};
+    \node[box,right=of mod](fd){FDTD $R(\lambda)$, colour};
+    \draw[arr](fib)--(str);\draw[arr](str)--node[above,font=\tiny]{$\kst,\phi_1$}(mod);\draw[arr](mod)--(fd);
+    \draw[arr,dashed](fib.south)--++(0,-4mm)-|node[pos=0.25,below,font=\tiny]{direct FDTD of the tomography = reference}(fd.south);
+  \end{tikzpicture}\\[2mm]
+  \begin{tabular}{@{}l p{6.3cm} l@{}}
+    \toprule
+    Study & Question & Section\\\midrule
+    A & Is the reconstructed tomography (scale, $\tilde n$) consistent with SAXS and measured spectra? & \cref{sec:tomo}\\
+    B & Which descriptors distinguish beetle networks from the models? & \cref{sec:struct}\\
+    C & Does volume-matched skeletonisation preserve the optics? & \cref{sec:skel}\\
+    D & Are inverse MRJ packings optical equivalents? & \cref{sec:mrj}\\
+    E & What do UD-SHU packings (direct, inverse, $\chi$, $\phi_1$, contact) add? & \cref{sec:shu}\\
+    F & Do UD-SHU-based minimal surfaces improve the equivalence? & \cref{sec:ms}\\
+    G & How do all families compare in colour space? & \cref{sec:colour}\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[t]{Conventions used throughout}
+  \footnotesize
+  \begin{table}
+    \caption{Naming of the four scale types and the colour key of all plots.}\label{tab:names}
+    \begin{tabular}{@{}l l l@{}}\toprule
+      Report name & Sample code (files) & Former name\\\midrule
+      \cB   & DG / DarkGreen & Dark Green\\
+      \cG   & T / Turquoise  & Turquoise\\
+      \cY   & Y / Yellow     & Yellow\\
+      \cO   & DB             & Dark Brown\\\bottomrule
+    \end{tabular}
+  \end{table}\vspace{-2mm}
+  \begin{itemize}\tightlist
+    \item Notation of Torquato~\cite{torquato2018}; ``[Eq.\,(n)]'' cites equation n of that review.
+    \item phase~1 = solid (beetle material), phase~2 = void (air);
+          $\phi_1+\phi_2=1$; number density $\rho$; wavenumber $k=|\vk|$ (= scattering vector $q$ of SAXS and earlier plots).
+    \item Lengths: $\kst$ = position of the main peak of $\chiVt(k)$; characteristic length $\lst=2\pi/\kst$.
+          All dimensionless structure measures use $\lst$.
+    \item Optics: vacuum wavelength $\lambda$; complex index $\tilde n=n+\ii\kappa$ (we write $\kappa$ for the
+          extinction coefficient to keep $k$ for wavenumbers); reflectance $R$, transmittance $T$, absorptance $A=1-R-T$.
+    \item Radius factor of the contact study $\beta=R/R_0$ (was $\lambda$); Euler characteristic $\EC$ (not $\chi$ or $\chiV$).
+  \end{itemize}
+\end{frame}
+
+% =====================================================================================
+\section{Materials and methods}\label{sec:methods}
+\subsection{Samples, tomography and measurements}
+% =====================================================================================
+\begin{frame}[t]{Samples: tomography, measurements and material data}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item \textbf{FIB-SEM slice-and-view} (Thermo Scios~2): voids Pt-backfilled before milling
+          \cite{Djeghdi.2022} (electron-beam deposition, \SI{20}{keV}, \SI{1.6}{nA}, $\approx$\SI{30}{min}), \SI{30}{kV}/\SI{100}{pA} milling, \SI{10}{nm} slices, SEM at \SI{5}{kV}; reconstruction and
+          binarisation in Avizo; isotropic \SI{10}{nm} voxels. \todo{segmentation method and threshold}
+    \item \textbf{Optics}: micro-spectrophotometry, 100$\times$ objective, NA\,0.9, against a white diffuser (10 spots per colour);
+          transmittance in air and index-matching oil.
+    \item \textbf{USAXS}: ESRF ID02, single scales, azimuthally integrated.
+    \item \textbf{Complex index $\tilde n(\lambda)$ of each scale material}: from the attenuation of single scales in oil and air
+          (\cref{fig:att}); chitin for comparison.
+  \end{itemize}\vspace{-1mm}
+  \begin{table}
+  \caption{Tomography samples as used in FDTD (after the \SI{126}{\%} rescaling of \cref{sec:tomo}; $y$ = scale normal).}\label{tab:samples}
+  \scriptsize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l c c c c c c c@{}}\toprule
+     & voxels $x{\times}y{\times}z$ & size $x{\times}y{\times}z$ (\si{\micro m}) & $V$ (\si{\micro m^3}) & $\phi_1$ & $\kst$ (\si{rad\,\micro m^{-1}}) & $\lst$ (nm) & $y/\lst$\\\midrule
+    \cB   & $290{\times}150{\times}258$ & $3.65{\times}1.89{\times}3.25$ & 22.5  & 0.411 & 28.45 & 221 & 8.6\\
+    \cG   & $234{\times}288{\times}296$ & $2.95{\times}3.63{\times}3.73$ & 39.9  & 0.368 & 26.28 & 239 & 15.2\\
+    \cY   & $404{\times}359{\times}518$ & $5.09{\times}4.52{\times}6.53$ & 150.3 & 0.270 & 20.03 & 314 & 14.4\\
+    \cO   & $385{\times}206{\times}339$ & $4.85{\times}2.60{\times}4.27$ & 53.8  & 0.387 & 19.21 & 327 & 7.9\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \vspace{-1mm}{\scriptsize $\kst$ from \cref{eq:chiVt_est}; values in \texttt{spectral\_density\_peaks\_all\_families.csv}.
+  Sizes are the sample sizes of the structural analysis (one tomogram per colour).}
+\end{frame}
+
+\begin{frame}[t]{Material dispersion and absorption of the scale material}
+  \footnotesize
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\attenuation_model_comparison_results\attenuation_oil_air_model_comparison_and_RI.png
+      % SCRIPT  : ROOT\Plot_attenuation_simulation_experiment_and_RI.py
+      \figslot{width=\linewidth,height=0.66\textheight,keepaspectratio}{attenuation_oil_air_model_comparison_and_RI.png}
+      \caption{Measured vs simulated attenuation (oil, air) and fitted $n$, $\kappa$ (legend: sample codes, \cref{tab:names}).}\label{fig:att}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.51\textwidth}
+    \begin{table}\caption{Sample-specific $\tilde n$ (files \texttt{RI\_<code>.txt}).}\label{tab:nk}
+    \tiny\setlength{\tabcolsep}{1.5pt}
+    \begin{tabular}{@{}l c c c@{}}\toprule
+      & \SI{400}{nm} & \SI{550}{nm} & \SI{700}{nm}\\\midrule
+      \cB & $1.574{+}0.0037\ii$ & $1.549{+}0.0009\ii$ & $1.537{+}0.0003\ii$\\
+      \cG & $1.575{+}0.0047\ii$ & $1.549{+}0.0007\ii$ & $1.537{+}0.0002\ii$\\
+      \cY & $1.575{+}0.0136\ii$ & $1.553{+}0.0012\ii$ & $1.540{+}0.0003\ii$\\
+      \cO & $1.575{+}0.0092\ii$ & $1.556{+}0.0046\ii$ & $1.543{+}0.0014\ii$\\
+      chitin & $1.572$ & $1.546$ & $1.535$\\\bottomrule
+    \end{tabular}\end{table}
+    \begin{itemize}\tightlist
+      \item The real part is nearly the same for all scales and chitin ($\Delta n\lesssim 0.01$).
+      \item \key{Absorption (pigment) is what distinguishes the scales}: \cY{} and \cO{} absorb strongly below \SI{500}{nm}.
+      \item Neither simulation reproduces the measured attenuation closely; the sample-specific $\tilde n$ gives the short-$\lambda$ rise that chitin lacks.
+    \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Structural descriptors}
+\begin{frame}[t]{Structural descriptors I: point patterns}
+  \footnotesize
+  Fourier transform convention of \cite{torquato2018} [Eq.\,(7)]:
+  \begin{equation}\tilde f(\vk)=\int_{\mathbb R^d} f(\vr)\,e^{-\ii\vk\cdot\vr}\,\dd\vr .\label{eq:FT}\end{equation}
+  Structure factor [Eq.\,(11)] and its single-configuration estimator for $N$ points $\vr_j$ [Eqs.\,(23),(24)]:
+  \begin{equation}S(\vk)=1+\rho\,\tilde h(\vk),\qquad
+     \mathcal S(\vk)=\frac{1}{N}\Bigl|\sum_{j=1}^{N}e^{-\ii\vk\cdot\vr_j}\Bigr|^{2}\quad(\vk\neq\mathbf 0),\label{eq:Sk}\end{equation}
+  with $h=g_2-1$. A pattern is \textbf{hyperuniform} if [Eq.\,(14)] and \textbf{stealthy hyperuniform} if [Eq.\,(16)]
+  \begin{equation}\lim_{|\vk|\to0}S(\vk)=0,\qquad\qquad S(\vk)=0\quad\text{for }0\le|\vk|\le K .\label{eq:HU}\end{equation}
+  The tuning parameter $\chi=M(K)/[d(N-1)]$ ($M$ independently constrained wave vectors) obeys in the thermodynamic
+  limit [Eq.\,(200)] \cite{batten2008,torquato2015prx}
+  \begin{equation}\rho\,\chi=\frac{v_1(K)}{2^d(2\pi)^d}\quad\overset{d=3}{\Longrightarrow}\quad K=\bigl(48\pi^2\rho\chi\bigr)^{1/3},\label{eq:chi}\end{equation}
+  $v_1(K)$ the volume of a $d$-ball of radius $K$. Small $\chi$: highly degenerate, disordered ground states;
+  $\chi\to\tfrac12$: increasingly ordered \cite{torquato2015prx}.
+\end{frame}
+
+\begin{frame}[t]{Structural descriptors II: two-phase media}
+  \footnotesize
+  With the indicator $I^{(i)}(\vr)$ and two-point probability $S_2^{(i)}$ of phase $i$, the autocovariance and spectral
+  density are [Eqs.\,(33),(36)] \cite{torquato2018}
+  \begin{equation}\chiV(\vr)=S_2^{(1)}(\vr)-\phi_1^2=S_2^{(2)}(\vr)-\phi_2^2,\qquad
+      \chiVt(\vk)=\int_{\mathbb R^d}\chiV(\vr)\,e^{-\ii\vk\cdot\vr}\,\dd\vr ,\label{eq:chiV}\end{equation}
+  with $\chiV(0)=\phi_1\phi_2$ [Eq.\,(34)]. $\chiVt$ is \key{the same for a medium and its phase complement}. Two-phase
+  hyperuniformity: $\lim_{|\vk|\to0}\chiVt(\vk)=0$ [Eq.\,(38)]. For identical non-overlapping spheres of radius $a$
+  on a point pattern, $\phi=\rho v_1(a)$ and [Eq.\,(141)]
+  \begin{equation}\chiVt(\vk)=\phi\,\tilde\alpha_2(k;a)\,S(\vk),\label{eq:chiV_pack}\end{equation}
+  so a (stealthy) hyperuniform centre pattern gives a (stealthy) hyperuniform packing; the relation fails once spheres overlap.\\[2pt]
+  \textbf{Estimator} for a digitised volume of $N_{\mathrm v}$ voxels of volume $v_{\mathrm v}$ (unwindowed FFT, radial shell average,
+  shell width $2\pi/L_{\max}$):
+  \begin{equation}\chiVt(k)\approx\Bigl\langle\frac{v_{\mathrm v}}{N_{\mathrm v}}\,\bigl|\mathrm{FFT}[I^{(1)}-\phi_1](\vk)\bigr|^2\Bigr\rangle_{|\vk|\in\text{shell}} ,
+     \qquad \kst=\arg\max_k\chiVt,\quad \lst=2\pi/\kst .\label{eq:chiVt_est}\end{equation}
+  The peak is refined by a Gaussian (log-parabola) fit over the points above $0.6\max\chiVt$.
+\end{frame}
+
+\begin{frame}[t]{Structural descriptors III: Minkowski functionals and networks}
+  \footnotesize
+  \textbf{Minkowski functionals} (volume, surface, integral mean curvature, Euler characteristic) are, by Hadwiger's
+  theorem, the complete set of additive, motion-invariant morphological measures \cite{mecke2000,ohser2000}. We use their densities
+  \begin{equation}\phi_1,\qquad s=\frac{S}{V},\qquad M_V=\frac{1}{V}\int_{\partial\Omega}\!\tfrac12(\kappa_1+\kappa_2)\,\dd S,\qquad
+     \EC_V=\frac{\EC}{V},\label{eq:mink}\end{equation}
+  ($s$ specific surface \cite{torquato2002rhm}; $\kappa_{1,2}$ principal curvatures, $>0$ for a convex solid). Estimators
+  \cite{ohser2000,lang2001}: $s=2P_L$, $P_L$ = boundary crossings per length over 13 lattice directions; $M_V=2\pi\EC_A$, $\EC_A$ =
+  2D Euler number per area of planar sections (3 orientations); $\EC$ = 3D Euler number (26-connected solid) after removing
+  islands $<64$ voxels. Test on a digitised ball ($r=30$ voxels): $S$, $M$ within $+2\,\%$, $\EC=1$.\\[2pt]
+  \textbf{Networks.} 3D thinning \cite{lee1994}, graphs with \texttt{skan} \cite{nunez2018skan}; terminal branches $<0.38\,\lst$ pruned
+  ($\approx$ the \SI{100}{nm} pruning of the beetle skeletons), junctions closer than 2.5 voxels merged. For junction $i$ with neighbours $j$:
+  \begin{equation}Z_i=|\{j\}|\;(Z_i\ge3),\qquad \cos\theta_{jil}=\hat{\mathbf e}_{ij}\cdot\hat{\mathbf e}_{il},\label{eq:Ztheta}\end{equation}
+  for junctions $\ge0.5\,\lst$ from a non-periodic face. Point patterns: Delaunay coordination $Z^{\mathrm D}_i$ (periodic images).
+\end{frame}
+
+\subsection{Model microstructures}
+\begin{frame}[t]{Model microstructures and how they were matched}
+  \scriptsize
+  \begin{table}\caption{Model families, each scaled so that its $\kst$ equals the tomography peak (\cref{eq:scale}).}\label{tab:models}
+  \setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}p{2.15cm} p{4.9cm} c c c@{}}\toprule
+    Family & Construction & $N$ & $\phi_1$ & cell (\si{\micro m})\\\midrule
+    Skeleton & beetle Avizo skeleton (pruned, \SIrange{100}{122}{nm}) dressed with uniform-radius capsule struts, radius set by bisection so that $\phi_1$ equals the tomography & -- & matched & as tomo.\\
+    Inverse MRJ & complement of a jammed MRJ packing \cite{torquato2000mrj,donev2005} of 5000 spheres ($\phi=0.638$), $512^3\to256^3$ majority downsampling; both phases percolate & 5000 & 0.379 & 4.1--6.0\\
+    Inverse UD-SHU & UD-SHU packing, $\chi=0.002$, spheres at contact radius ($\phi=0.630$) turned into air pores & 4000 & 0.370 & 3.8--5.6\\
+    UD-SHU minimal surface & interface of the near-touching UD-SHU packing relaxed with Surface Evolver \cite{brakke1992} (500 steps, volume constraint at $\phi_1$ of the beetle), $522^3$ voxels & -- & matched & 4.0--6.0\\
+    UD-SHU $\chi=0.35$ & spheres of radius set for $\phi_{\mathrm{sph}}=\phi_1^{\mathrm{beetle}}$ (``direct'') and its exact complement ($\phi_1=1-\phi_1^{\mathrm{beetle}}$) & 100 & 0.27--0.73 & 1.0--1.5\\\bottomrule
+  \end{tabular}\end{table}
+\end{frame}
+
+\begin{frame}[t]{Scale matching of the models}
+  \footnotesize
+  \textbf{Scale matching.} A model voxel is given the physical pitch
+  \begin{equation}\Delta x=\frac{\kst_{\mathrm{model}}\,[\mathrm{rad\,voxel^{-1}}]}{\kst_{\mathrm{tomo}}\,[\mathrm{rad\,\mu m^{-1}}]},\label{eq:scale}\end{equation}
+  with $\kst_{\mathrm{model}}$ from $\chiVt$ (MRJ, minimal surfaces) or from $S(k)|\tilde m(k;a)|^2$ (UD-SHU, cf.\ \cref{eq:chiV_pack}).
+  \begin{itemize}\tightlist
+    \item MRJ configurations: S.~Dawley; UD-SHU configurations: collective-coordinate optimisation \cite{batten2008,torquato2015prx} \todo{generator and reference}.
+    \item Tomography and skeleton keep their own pitch (\SI{12.6}{nm}, \cref{sec:tomo}).
+    \item Resulting pitches: inverse MRJ \SI{16.1}{}, \SI{17.4}{}, \SI{23.4}{}, \SI{23.4}{nm}; inverse UD-SHU $\approx\SI{20}{nm}$
+          (sphere radius \SI{127}{}, \SI{138}{}, \SI{180}{}, \SI{187}{nm}); minimal surfaces \SI{7.72}{}, \SI{8.36}{}, \SI{10.82}{}, \SI{11.41}{nm}
+          (\cB, \cG, \cY, \cO).
+    \item \key{Note:} the minimal surfaces were first run at a wrong pitch (builder bug, \cref{sec:ms}); all results use the corrected ``v2scale'' pitches.
+  \end{itemize}
+\end{frame}
+
+\subsection{FDTD simulations}
+\begin{frame}[t]{FDTD set-up: two pipelines}
+  \scriptsize
+  Maxwell's equations on a Yee grid \cite{yee1966,taflove2005} with Tidy3D 2.12 \cite{tidy3d}; voxel phases mapped by nearest
+  neighbour (no sub-pixel averaging); $\tilde n(\lambda)$ fitted by a passive pole--residue model (RMS error $2\times10^{-4}$);
+  normal incidence along $-y$, Ex and Ez runs averaged; band \SIrange{365}{950}{nm}.
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+  \textbf{(i) Finite sample, reciprocal finite NA} (tomography, skeleton). Sample box in air inside a TFSF source;
+  closed scattered-field projection; reflected power in the $+y$ cone of NA\,0.9 (same NA as the 100$\times$ objective):
+  \begin{equation}R_{\mathrm{NA}}(\lambda)=\frac{P_{R}^{\mathrm{cone}}(\lambda)}{P_{\mathrm{inc}}(\lambda)},\label{eq:RNA}\end{equation}
+  reference (empty) run subtracted; 12 PML layers; run time \SI{6}{ps}; grid \SI{20}{nm}.
+  \end{column}
+  \begin{column}{0.49\textwidth}
+  \textbf{(ii) Periodic unit cell, finite slab} (all models). Cell periodic in $x,z$, repeated $N_y$ times along $y$; air
+  buffers, absorbers; plane wave; \emph{total} reflected flux per cell
+  \begin{equation}R=\frac{\Phi_{\mathrm{refl}}}{\Phi_{\mathrm{inc}}},\; T=\frac{\Phi_{\mathrm{trans}}}{\Phi^{\mathrm{ref}}_{\mathrm{trans}}},\; A=1-R-T,\label{eq:Rper}\end{equation}
+  run time \SI{20}{ps}; grid \SI{20}{nm} (inverse MRJ \SI{25}{nm}).
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{FDTD settings and convergence tests}
+  \footnotesize
+  \begin{table}\caption{Production settings and convergence evidence.}\label{tab:fdtd}
+  \setlength{\tabcolsep}{2.5pt}
+  \scriptsize\begin{tabular}{@{}p{1.9cm} p{4.0cm} p{5.8cm}@{}}\toprule
+    Parameter & Adopted & Evidence\\\midrule
+    Run time & \SI{6}{ps} (i), \SI{20}{ps} (ii) & (i): \SI{6}{} vs \SI{15}{ps}: max.\ $|\Delta R_{\mathrm{NA}}|=5\times10^{-6}$\\
+    Grid & \SI{20}{nm} & (i): \SI{40}{} vs \SI{20}{nm}: MAE 0.026--0.029, max 0.12--0.17 $\Rightarrow$ \SI{40}{nm} rejected; \SI{15}{nm} not tested\\
+    Angular grid (i) & $2^\circ\times4^\circ$ ($\theta\times\varphi$), far-field projection at \SI{1000}{\micro m} & --\\
+    Periods $N_y$ (ii) & 6 for UD-SHU $\chi\ge0.05$, $N{=}100$ cells & \cref{sec:conv}, \cref{fig:conv}\\
+    Periods $N_y$ (ii) & 1 for MRJ, $\chi=0.002$ UD-SHU, min.\ surfaces & cells already $\approx17$--$19\,\lst$ thick\\
+    Source / monitors & \SIrange{319}{1000}{nm} / \SIrange{365}{950}{nm}, 150 $\lambda$ & --\\
+    Polarisation & Ex and Ez, averaged & RMS difference $\le0.02$ (minimal surfaces)\\\bottomrule
+  \end{tabular}\end{table}
+  \vspace{-1mm}{\scriptsize Pipeline (i) mimics the NA\,0.9 microscope; (ii) gives the slab reflectance of a periodic model. Their absolute
+  values are \key{not directly comparable} (\cref{sec:colour,sec:limits}).}
+\end{frame}
+
+\begin{frame}[t]{FDTD convergence: why six periods}\label{sec:conv}
+  \footnotesize
+  \begin{figure}
+    % FIGURE  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\UDSHU_period_convergence.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\structural_colour_analysis_20261213.py   (input spectra: ROOT\UD_SHU_thickness_sweep_DB_chi005\DB_chi005_disp_yp*_d20_t20_full_absorber_yp*_d20_t20\processed\spectra.csv)
+    \figslot{width=\textwidth,height=0.30\textheight,keepaspectratio}{UDSHU_period_convergence.png}
+    \caption{\cO-matched UD-SHU cell ($\chi=0.05$, \SI{1.374}{\micro m}) stacked 1--8 times along $y$: (a) $R(\lambda)$, (b) $\dEoo$ \cite{sharma2005} to 8 periods, (c) $\bar R$.}\label{fig:conv}
+  \end{figure}\vspace{-2mm}
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+  \scriptsize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}c c c c c@{}}\toprule
+    $N_y$ & $L_y/\lst$ & $\bar R_{400\text{--}700}$ & RMSE vs 8 & $\dEoo$ vs 8\\\midrule
+    1 & 4.2 & 0.180 & 0.231 & 19.8\\
+    2 & 8.4 & 0.233 & 0.174 & 9.1\\
+    4 & 16.8 & 0.272 & 0.100 & 2.7\\
+    6 & 25.2 & 0.283 & 0.048 & \key{0.8}\\
+    8 & 33.6 & 0.287 & 0 & 0\\\bottomrule
+  \end{tabular}
+  \end{column}
+  \begin{column}{0.49\textwidth}\scriptsize
+  \begin{itemize}\tightlist
+    \item $N_y=6$: colour converged ($\dEoo=0.8<1$) and $\bar R$ within 1.5\,\% of $N_y=8$ $\Rightarrow$ \key{six periods adopted}.
+    \item Pointwise $R$ is not converged (RMSE 0.048): fringes of the repeated cell keep moving.
+    \item One-period MRJ, UD-SHU and minimal-surface cells are $\approx17$--$19\,\lst$ thick, i.e.\ between $N_y=4$ and 6: expect $\dEoo\approx1$--3.
+  \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Optical metrics and colour}
+\begin{frame}[t]{Optical metrics and colour calculation}
+  \footnotesize
+  \textbf{Wavenumber mapping.} For comparison with $\chiVt(k)$ and SAXS, spectra are plotted against
+  \begin{equation}k=\frac{4\pi\,\neff(\lambda)}{\lambda},\label{eq:klambda}\end{equation}
+  the single-scattering (Bragg) back-scattering condition, with $\neff$ the Bruggeman effective index \cite{bruggeman1935} of the two-phase medium.\\[3pt]
+  \textbf{Metrics.} Peak wavelength $\lambda_{\mathrm{pk}}$ (maximum in \SIrange{380}{950}{nm}); band mean
+  \begin{equation}\bar R_{400\text{--}700}=\frac{1}{\SI{300}{nm}}\int_{\SI{400}{nm}}^{\SI{700}{nm}}R(\lambda)\,\dd\lambda .\label{eq:Rbar}\end{equation}
+  \textbf{Colour.} $R(\lambda)$ interpolated (PCHIP) to \SI{1}{nm} in \SIrange{380}{780}{nm}, CIE 1931 $2^\circ$ observer and
+  illuminant D65 \cite{cie2018}, CIELAB with the D65 white point (colour-science 0.4.7 \cite{colourscience}):
+  \begin{equation}X_i=\frac{\int R(\lambda)S_{D65}(\lambda)\bar x_i(\lambda)\dd\lambda}{\int S_{D65}(\lambda)\bar y(\lambda)\dd\lambda},\qquad
+    (X,Y,Z)\mapsto(L^\ast,a^\ast,b^\ast),\label{eq:XYZ}\end{equation}
+  difference $\dEoo$ (CIEDE2000) \cite{sharma2005}. Measured spectra are relative to a white diffuser.
+  \begin{block}{Two caveats for every comparison}
+    \scriptsize (1) $R_{\mathrm{NA}}$ (\cref{eq:RNA}) and total $R$ (\cref{eq:Rper}) are different observables (\cref{sec:colour}).
+    (2) Peak-normalised curves $R/\max R$ compare shape only.
+  \end{block}
+\end{frame}
+
+% =====================================================================================
+\section{Study A: Validation of the tomography}\label{sec:tomo}
+% =====================================================================================
+\begin{frame}[t]{Study A: Is the tomography scale correct?}
+  \footnotesize
+  \textbf{Question.} FDTD of the as-reconstructed tomograms is blue-shifted against the measured spectra. Is the
+  reconstruction shrunk (presumably by the electron beam during Pt backfilling), and by how much?
+  \textbf{Method.} (1) one isotropic length factor fitted to the measured spectra; (2) $\kst$ of the tomogram vs the
+  USAXS peak; (3) upper vs lower half-volumes.
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.53\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\SpectraPlots\saxs-measured-q_q_normalized.png
+      % SCRIPT  : ROOT\SternotominisVaribailis\SpectraPlots\plot_structural_colour_comparisons.py
+      \figslot{width=\linewidth,height=0.50\textheight,keepaspectratio}{saxs-measured-q_q_normalized.png}
+      \caption{USAXS intensity (solid) and measured reflectance mapped by \cref{eq:klambda} (dashed), peak-normalised.}\label{fig:saxs}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \begin{table}\caption{Length factor (data: \texttt{scale\_factor\_SAXS\_vs\_tomography.csv}).}\label{tab:scale}
+    \scriptsize\setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{@{}l c c c@{}}\toprule
+      & $\kst_{100\%}$ & $k_{\mathrm{SAXS}}$ & factor\\\midrule
+      \cB & 35.8 & 30.7 & 1.17\\
+      \cG & 33.1 & 28.5 & 1.16\\
+      \cY & 25.2 & 21.1 & 1.19\\
+      \cO & 24.2 & 20.5 & 1.18\\\midrule
+      \multicolumn{3}{@{}l}{fit to measured $R(\lambda)$} & \key{1.26}\\\bottomrule
+    \end{tabular}\\{\tiny $k$ in \si{rad\,\micro m^{-1}}.}\end{table}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Study A: Conclusions and discussion}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item SAXS and measured reflectance peaks agree in $k$ (\cref{fig:saxs}) within 2\,\% (\cB, \cG), 3\,\% (\cY), 7\,\% (\cO).
+    \item The reconstructed tomograms are \key{too small}: SAXS requires a factor \key{1.16--1.19} (mean 1.18), the measured spectra
+          \key{1.26}; the 7\,\% gap is unresolved (Bruggeman mapping \cref{eq:klambda}? finite NA?).
+    \item We attribute the shrinkage to the \SI{20}{keV}, \SI{1.6}{nA}, $\approx$\SI{30}{min} electron exposure during Pt backfilling;
+          it is \key{presumably anisotropic}: per-axis lengths differ by 8--12\,\% (\cref{tab:axes}), but not along the same axis in all scales.
+    \item \key{All analyses use the isotropically rescaled volumes} (voxel \SI{12.6}{nm}, ``Voxel126A''); per-axis differences
+          below one $k$ bin ($\approx$6--7\,\%) are not resolved.
+  \end{itemize}
+  \begin{block}{Open point}
+    \scriptsize 1.26 is a fit, and an isotropic factor cannot undo an anisotropic shrinkage. USAXS and FIB-SEM of one scale, or a lower-dose Pt
+    deposition, would settle both (backup: \cref{fig:halves,tab:axes}).
+  \end{block}
+\end{frame}
+
+% =====================================================================================
+\section{Study B: Structural analysis}\label{sec:struct}
+% =====================================================================================
+\begin{frame}[t]{Study B: Research question and method}
+  \footnotesize
+  \textbf{Question.} The models are matched to the beetle only in $\kst$ (and partly in $\phi_1$). Which structural descriptors
+  still differ, and can they explain the optical differences of Studies C--F?\\[3pt]
+  \textbf{Method.} The same estimators (\cref{eq:chiVt_est,eq:mink,eq:Ztheta}) are applied to all 24 binary volumes at their FDTD pitch
+  (\cref{tab:samples,tab:models}); scripts and tables in \texttt{NewAnalysis\_20261213}.
+  \begin{table}\caption{Sample sizes of the structural analysis (per colour).}\label{tab:sizes}
+  \scriptsize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l c c c c@{}}\toprule
+    Family & voxels & $V$ (\si{\micro m^3}) & $V/\lst^{3}$ & junctions analysed\\\midrule
+    Tomography & 11--75\,M & 22--150 & 1.5k--4.9k & 2.7k--8.5k\\
+    Skeleton & 11--75\,M & 22--149 & 1.4k--4.2k & 2.2k--6.5k\\
+    Inverse MRJ & 16.8\,M ($256^3$) & 69--215 & 6.5k & 20.4k\\
+    Inverse UD-SHU & 6.9--22\,M & 55--175 & 4.9k & 18.1k--25.3k\\
+    UD-SHU min.\ surface & 142\,M ($522^3$) & 65--211 & 6.0k & 22.3k--24.1k\\
+    UD-SHU $\chi=0.35$ & 0.5--1.6\,M & 1.0--3.1 & 95--108 & --\\\bottomrule
+  \end{tabular}\end{table}
+  \vspace{-1mm}\scriptsize One tomogram per colour (no replicate scales); the beetle samples are $\approx8$--$15\,\lst$ thick (\cref{tab:samples}),
+  so boundary-adjacent junctions are excluded (\cref{eq:Ztheta}).
+\end{frame}
+
+\begin{frame}[t]{Study B: Spectral densities are matched by construction}
+  \footnotesize
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.60\textwidth}
+  \begin{figure}
+    % FIGURE  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\Spectral_density_all_families.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\structural_colour_analysis_20261213.py
+    \figslot{width=\linewidth,height=0.62\textheight,keepaspectratio}{Spectral_density_all_families.png}
+    \caption{Peak-normalised $\chiVt(k)$ (\cref{eq:chiVt_est}) of every family.}\label{fig:sd}
+  \end{figure}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+  \scriptsize
+  \begin{table}\caption{$\kst$ (\si{rad\,\micro m^{-1}}) and relative width.}\label{tab:kpk}
+  \setlength{\tabcolsep}{1.6pt}
+  \begin{tabular}{@{}l c c c c@{}}\toprule
+     & \cB & \cG & \cY & \cO\\\midrule
+    Tomo. & 28.4 & 26.3 & 20.0 & 19.2\\
+    Skel. & 28.2 & 25.8 & 19.1 & 18.8\\
+    MRJ   & 28.5 & 26.3 & 19.6 & 19.6\\
+    UD-SHU& 28.1 & 26.0 & 19.9 & 19.1\\
+    MS    & 28.4 & 26.0 & 19.8 & 19.2\\\midrule
+    \multicolumn{5}{@{}l}{FWHM$/\kst$: tomo.\ 0.27--0.37}\\
+    \multicolumn{5}{@{}l}{skel.\ 0.29--0.55; MRJ 0.23}\\
+    \multicolumn{5}{@{}l}{UD-SHU 0.27; MS 0.31--0.36}\\\bottomrule
+  \end{tabular}\end{table}
+  \end{column}
+  \end{columns}
+  \vspace{-1mm}
+  \begin{itemize}\tightlist\scriptsize
+    \item All model peaks lie within $\pm2.5\,\%$ of the tomography (\cY{} MRJ $-2.2\,\%$, \cO{} MRJ $+1.9\,\%$).
+    \item Skeletons and models (minimal surface most) carry more low-$k$ weight than the tomography.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Study B: Minkowski functionals}
+  \footnotesize
+  \begin{figure}
+    % FIGURE  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\Minkowski_functionals_all_families.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\structural_colour_analysis_20261213.py
+    \figslot{width=\textwidth,height=0.74\textheight,keepaspectratio}{Minkowski_functionals_all_families.png}
+    \caption{Dimensionless densities (\cref{eq:mink}); one dot per colour (\cref{tab:names}).}\label{fig:mink}
+  \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Study B: Minkowski functionals -- values}
+  \footnotesize
+  \begin{table}\caption{Range over the four colours (files \texttt{minkowski\_functionals\_*.csv}, \texttt{connectivity\_audit\_*.csv}).}\label{tab:mink}
+  \scriptsize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l c c c c@{}}\toprule
+    Family & $s\,\lst$ & $M_V\lst^{2}$ & $\EC_V\lst^{3}$ & void perc.\\\midrule
+    Tomography & 2.36--2.78 & \phantom{$-$}2.1--4.0 & $-2.2$ to $-1.5$ & yes\\
+    Skeleton & 2.27--2.63 & \phantom{$-$}1.1--2.8 & $-2.2$ to $-1.7$ & yes\\
+    Inverse MRJ & 2.92 & $-1.6$ & $-2.1$ & yes\\
+    Inverse UD-SHU & 2.92--3.05 & $-1.4$ to $-1.0$ & $-3.6$ to $-3.0$ & yes\\
+    UD-SHU min.\ surface & 2.93--2.94 & \phantom{$-$}1.8--4.2 & \key{$-9.3$ to $-8.4$} & yes\\
+    UD-SHU $\chi=0.35$ compl. & 2.05--2.58 & $-3.4$ to $-3.1$ & $-0.15$ to $0.43$ & \key{no} (3--5\,\%)\\\bottomrule
+  \end{tabular}\end{table}
+  \begin{itemize}\tightlist
+    \item $s\,\lst$ is similar for all families (2.0--3.1): the surface per structural length is fixed mostly by $\phi_1$ and $\kst$.
+    \item The sign of $M_V$ separates \key{rod-like} solids (beetle, skeleton, minimal surface: $M_V>0$) from \key{pore-like} solids
+          (inverse packings: $M_V<0$).
+    \item $\EC_V<0$ means more handles (tunnels) than components; ``void perc.'': void phase percolates (largest cluster share).
+    \item Uncleaned tomograms give positive $\EC_V$ (e.g.\ \cO{} $+3.0$) because of $\approx5000$ isolated specks: islands $<64$ voxels removed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Study B: Network topology, coordination and bond angles}
+  \footnotesize
+  \begin{figure}
+    % FIGURE  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\Skeleton_network_statistics.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\structural_colour_analysis_20261213.py
+    \figslot{width=0.92\textwidth,height=0.36\textheight,keepaspectratio}{Skeleton_network_statistics.png}
+    \caption{(a) Mean junction coordination $\langle Z\rangle$; (b) bond-angle distributions $P(\theta)$ (\cref{eq:Ztheta}).}\label{fig:net}
+  \end{figure}\vspace{-3mm}
+  \begin{table}\caption{Range over the four colours (\texttt{skeleton\_network\_statistics\_all\_families.csv}).}\label{tab:net}
+  \scriptsize\setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}l c c c c c@{}}\toprule
+    Family & $\langle Z\rangle$ & $f(Z\ge5)$ & $\langle\theta\rangle$ ($^\circ$) & $\theta$ mode ($^\circ$) & junctions$/\lst^{3}$\\\midrule
+    Tomography & 3.56--4.50 & 0.15--0.42 & 104.6--110.0 & 82--93 & 1.3--2.2\\
+    Skeleton & 3.76--4.62 & 0.23--0.46 & 104.0--108.6 & 82--93 & 1.3--1.7\\
+    Inverse MRJ & 3.37 & 0.07 & 111.3 & 112 & 3.1\\
+    Inverse UD-SHU & 3.39--3.63 & 0.08--0.15 & 106.8--108.7 & 107--117 & 3.7--5.1\\
+    UD-SHU min.\ surface & 3.43--3.48 & 0.09--0.10 & 109.3--109.7 & 107--112 & 3.7--4.3\\\bottomrule
+  \end{tabular}\end{table}
+\end{frame}
+
+\begin{frame}[t]{Study B: Conclusions and discussion}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item \key{The beetle networks are rod-like}: $M_V>0$ (solid convex on average), like the minimal surfaces; inverse packings
+          have $M_V<0$ (solid wrapped around spherical pores).
+    \item \key{The beetle networks have fewer but more highly connected junctions}: $1.3$--$2.2$ junctions per $\lst^3$ with
+          $\langle Z\rangle=3.6$--4.5 and up to 42\,\% $Z\ge5$, versus $3.1$--$5.1$ per $\lst^3$ and $\langle Z\rangle\approx3.4$
+          (tetrahedral, $\langle\theta\rangle\approx109.5^\circ$) for all models. Beetle bond angles peak near $85$--$90^\circ$,
+          consistent with the I-WP-like (cubic) local motifs reported for \emph{S.~virescens} \cite{bauernfeind2023photonic}.
+    \item Genus: beetle, skeleton and inverse MRJ agree ($\EC_V\lst^3\approx-2$); inverse UD-SHU has 1.5--2.4$\times$ and the minimal surfaces
+          4--6$\times$ more handles per $\lst^3$. The $\chi=0.35$ complement has \key{closed pores} (largest void cluster 3--5\,\%):
+          it is not bicontinuous.
+    \item Skeletonisation preserves $\phi_1$, $\kst$, $s$ and $\EC_V$, but lowers $M_V$ by 28--49\,\% (uniform struts, no node swelling)
+          and broadens $\chiVt$.
+  \end{itemize}
+  \begin{block}{Caveats}
+    \scriptsize $\langle Z\rangle$ depends on the pruning and junction-merging rule: the Avizo skeletons, which merge nodes within
+    \SIrange{100}{122}{nm}, give $\langle Z\rangle=5.0$--7.1 for the same scales (\texttt{avizo\_skeleton\_crosscheck.csv}). Only the
+    ranking with one fixed algorithm is meaningful. Voxels per $\lst$: 17--26 (beetle), 11--16 (UD-SHU), 14 (MRJ, MS after
+    $2\times$ binning). A spike at $\theta<5^\circ$ (\cO) comes from duplicated parallel branches.
+  \end{block}
+\end{frame}
+
+% =====================================================================================
+\section{Study C: Skeletonised beetle networks}\label{sec:skel}
+% =====================================================================================
+\begin{frame}[t]{Study C: Does skeletonisation preserve the optics?}
+  \footnotesize
+  \textbf{Question.} Skeletons give coordination, strut lengths and bond angles (\cref{sec:struct}) only if they are an
+  optical surrogate of their parent. \textbf{Method.} Avizo skeletons (pruned at \SIrange{100}{122}{nm}) dressed with uniform
+  capsule struts, radius found by bisection so that $\phi_1^{\mathrm{skel}}=\phi_1^{\mathrm{tomo}}$ to $10^{-8}$; same FDTD
+  pipeline (i), same $\tilde n$, same 126\,\% scale.
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.40\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\Skeleton_Render_Meshes\renders\all_networks_overview.png
+      % SCRIPT  : "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --python ROOT\render_skeletons_blender.py -- --mesh-dir ROOT\SternotominisVaribailis\Skeleton_Render_Meshes --output-dir ROOT\SternotominisVaribailis\Skeleton_Render_Meshes\renders --engine cycles --samples 256 --resolution 1800 --transparent
+      %           (meshes from ROOT\prepare_skeleton_render_meshes.py)
+      \figslot{width=\linewidth,height=0.45\textheight,keepaspectratio}{all_networks_overview.png}
+      \caption{Renders of the four volume-matched skeleton networks.}\label{fig:skelrender}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.58\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\SpectraPlots\skeleton-tomography_lambda_normalized.png
+      % SCRIPT  : ROOT\SternotominisVaribailis\SpectraPlots\plot_structural_colour_comparisons.py
+      \figslot{width=\linewidth,height=0.50\textheight,keepaspectratio}{skeleton-tomography_lambda_normalized.png}
+      \caption{Peak-normalised $R_{\mathrm{NA}}$: tomography (solid), skeleton (dashed).}\label{fig:skelR}
+    \end{figure}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Study C: Conclusions and discussion}
+  \footnotesize
+  \begin{table}\caption{Skeleton versus tomography (\texttt{CIELAB\_all\_families.csv}).}\label{tab:skel}
+  \scriptsize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l c c c c@{}}\toprule
+    & \cB & \cG & \cY & \cO\\\midrule
+    $\lambda_{\mathrm{pk}}$ tomo / skel (nm) & 495 / 495 & 522 / 506 & 675 / 644 & 734 / 726\\
+    $R_{\mathrm{pk}}$ tomo / skel & 0.35 / 0.31 & 0.44 / 0.42 & 0.38 / 0.37 & 0.30 / 0.29\\
+    $\dEoo$ skel vs tomo & 2.8 & 5.3 & 3.4 & 4.1\\\bottomrule
+  \end{tabular}\end{table}
+  \begin{itemize}\tightlist
+    \item \key{Volume-matched skeletons are close optical equivalents}: same peak (\cB, \cO) or $3$--$5\,\%$ blue-shifted (\cG, \cY),
+          similar magnitude, and the smallest colour difference of all models ($\dEoo=2.8$--5.3).
+    \item Residual differences: slightly higher long-wavelength tail and lower chroma, consistent with the broader $\chiVt$ peak
+          (\cref{tab:kpk}) and the uniform strut radius.
+    \item Hence the optically relevant length scales survive skeletonisation, and network statistics from the skeletons
+          (\cref{fig:net}) describe the photonic structure.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================================
+\section{Study D: Inverse MRJ packings}\label{sec:mrj}
+% =====================================================================================
+\begin{frame}[t]{Study D: Are inverse MRJ packings optically equivalent?}
+  \footnotesize
+  \textbf{Question.} MRJ packings are class-II hyperuniform \cite{donev2005,zachary2011} and their complement is bicontinuous.
+  Does an inverse MRJ cell with the same $\kst$ reproduce the beetle reflectance? \textbf{Method.} One MRJ configuration
+  (\cref{tab:models}), scaled by \cref{eq:scale}; pipeline (ii), $N_y=1$ (cell \SIrange{4.1}{6.0}{\micro m}), \SI{25}{nm} grid; same $\tilde n$.
+  \begin{figure}
+    % FIGURE  : ROOT\SternotominisVaribailis\SpectraPlots\overview_2x4_q_normalized.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\SpectraPlots\plot_structural_colour_comparisons.py
+    \figslot{width=\textwidth,height=0.52\textheight,keepaspectratio}{overview_2x4_q_normalized.png}
+    \caption{Top: peak-normalised $R$ versus $k$ (\cref{eq:klambda}); bottom: peak-normalised $\chiVt(k)$. Solid: tomography; dashed: inverse MRJ.}\label{fig:mrj}
+  \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Study D: Conclusions and discussion}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item The $\chiVt$ peaks coincide by construction; the \key{reflectance peaks also coincide} for \cB{} and \cO{}
+          ($\lambda_{\mathrm{pk}}=501$ vs 495 and 718 vs \SI{734}{nm}), while \cG{} is red-shifted (543 vs \SI{522}{nm}) and
+          \cY{} blue-shifted (599 vs \SI{675}{nm}). \cY{} has the lowest $\phi_1$ (0.27 vs the fixed 0.38 of the MRJ cell).
+    \item In $k$ the reflectance bands are broader than the $\chiVt$ peaks for both structures, and the reflectance maximum lies
+          above $\kst$ (\cref{fig:mrj}): multiple scattering and the form factor broaden and shift the band beyond single scattering.
+    \item Peak-normalised RMSE (\SIrange{400}{700}{nm}) to the tomography: 0.18 (\cB), 0.23 (\cG), 0.11 (\cY), 0.14 (\cO).
+    \item The inverse MRJ matches the beetle in genus ($\EC_V\lst^3$) but not in $\phi_1$, $M_V$ or coordination (\cref{tab:mink,tab:net}).
+  \end{itemize}
+  \begin{block}{Assessment}
+    \scriptsize \key{Inverse MRJ is a near-equivalent for \cB{} and \cO}, not for \cY{} (wrong $\phi_1$). The absolute $R$ is
+    higher than $R_{\mathrm{NA}}$ of the tomography, mostly because of the observable (\cref{sec:colour}). A volume-matched MRJ
+    (radius chosen for $\phi_1^{\mathrm{beetle}}$, as available in \texttt{SamDawley\_ReferenceStructures\textbackslash mrj}) is the obvious next test.
+  \end{block}
+\end{frame}
+
+% =====================================================================================
+\section{Study E: Ultradense stealthy hyperuniform (UD-SHU) packings}\label{sec:shu}
+\subsection{E1: Sphere contact and percolation}
+% =====================================================================================
+\begin{frame}[t]{Study E1: Is there an optical signature of sphere contact?}
+  \scriptsize
+  \textbf{Question.} Does first contact of the spheres (onset of a connected solid) change the spectrum abruptly?
+  \textbf{Method.} $N=4000$, $\chi=0.002$ centres fixed; solid spheres (beetle material, air outside) of radius $R=\beta R_0$,
+  $\beta=0.90$--1.10, first contact at $\beta=1.0000003$; \cO{} scale and $\tilde n$; pipeline (ii), $N_y=1$, \SI{20}{nm}.
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.50\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\Structural_Analysis_Results\SHU4000_Radius_Percolation_Study\06_ADVISOR_REPORT\report_20261124_011618\reflectance_radius_sweep_report.png
+      % SCRIPT  : ROOT\Structural_Analysis_Results\SHU4000_Radius_Percolation_Study\06_ADVISOR_REPORT\make_SHU4000_advisor_figures_v3.py
+      \figslot{width=\linewidth,height=0.52\textheight,keepaspectratio}{reflectance_radius_sweep_report.png}
+      \caption{$R(\lambda)$ for seven radius factors $\beta$.}\label{fig:percR}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\Structural_Analysis_Results\SHU4000_Radius_Percolation_Study\06_ADVISOR_REPORT\report_20261124_011618\percolation_metrics_report.png
+      % SCRIPT  : ROOT\Structural_Analysis_Results\SHU4000_Radius_Percolation_Study\06_ADVISOR_REPORT\make_SHU4000_advisor_figures_v3.py
+      \figslot{width=\linewidth,height=0.52\textheight,keepaspectratio}{percolation_metrics_report.png}
+      \caption{Optical metrics versus $\beta$.}\label{fig:percM}
+    \end{figure}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Study E1: Conclusions and discussion}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item \key{All metrics change smoothly through contact} ($\beta=1$): no jump, kink or new band.
+    \item Growing the spheres red-shifts the main band (\SI{679}{}$\to$\SI{854}{nm}) and lowers $R_{\max}$ (0.41$\to$0.25):
+          radius, $\phi_1$ (0.46$\to$0.80), $\neff$, overlap and topology change together, so connectivity cannot be isolated.
+    \item This does \emph{not} show that bicontinuity is unfavourable (the beetle networks are bicontinuous); it shows that
+          percolating spheres from this reference state degrades the colour.
+    \item Oscillations are finite-slab fringes; the first-contact change is far below the \SI{20}{nm} grid.
+  \end{itemize}
+  \begin{table}\scriptsize\caption{Radius sweep (\texttt{fdtd\_radius\_summary.csv}).}\label{tab:perc}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l c c c c c c c@{}}\toprule
+    $\beta$ & 0.90 & 0.95 & 0.98 & 1.00 & 1.02 & 1.05 & 1.10\\\midrule
+    $\phi_1$ & 0.459 & 0.540 & 0.593 & 0.630 & 0.667 & 0.721 & 0.802\\
+    $\lambda_{\mathrm{pk}}$ (nm) & 679 & 700 & 709 & 760 & 772 & 784 & 854\\
+    $\bar R_{400\text{--}700}$ & 0.254 & 0.214 & 0.193 & 0.183 & 0.173 & 0.157 & 0.131\\\bottomrule
+  \end{tabular}\end{table}
+  {\scriptsize\textbf{Controls to isolate connectivity:} $\beta=0.95,1.00,1.05$ at \SI{15}{} and \SI{10}{nm}; an effective-medium/Airy baseline;
+  matched $\phi_1$ and $\neff$ with different connectivity; several periods and configurations.}
+\end{frame}
+
+\subsection{E2: Inverse UD-SHU at $\chi=0.002$}
+\begin{frame}[t]{Study E2: Inverse UD-SHU ($N=4000$, $\chi=0.002$) as an equivalent}
+  \footnotesize
+  \textbf{Question.} Is the inverse (air-sphere) UD-SHU packing an optical equivalent, and how does it compare with inverse MRJ?
+  \textbf{Method.} Spheres at contact radius ($\phi=0.630$) become air pores ($\phi_1=0.370$); scaled by \cref{eq:scale}; pipeline (ii), $N_y=1$, \SI{20}{nm}.
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.52\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\SpectraPlots\tomography-mrj-shu_lambda_normalized.png
+      % SCRIPT  : ROOT\SternotominisVaribailis\SpectraPlots\plot_structural_colour_comparisons.py
+      \figslot{width=\linewidth,height=0.56\textheight,keepaspectratio}{tomography-mrj-shu_lambda_normalized.png}
+      \caption{Peak-normalised $R$: tomography, inverse MRJ, inverse UD-SHU.}\label{fig:shu}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.46\textwidth}\scriptsize
+  \begin{itemize}\tightlist
+    \item Point pattern: $S(k)<0.016$ for $k\le K=0.98\rho^{1/3}$ (\cref{eq:chi}); peak $S=3.18$ at $k=7.31\rho^{1/3}$;
+          all spheres touch a neighbour ($d_{\mathrm{nn}}=1.064\rho^{-1/3}$); Delaunay $\langle Z^{\mathrm D}\rangle=14.4\pm1.2$
+          (\texttt{SHU4000\_chi0002\_*.csv}).
+    \item $\lambda_{\mathrm{pk}}$ (nm), UD-SHU vs tomo.: 494/495, 491/522, 632/675, 711/734 (\cB, \cG, \cY, \cO).
+    \item \key{Inverse UD-SHU and inverse MRJ give nearly the same colours}: $\dEoo=2.3$, 2.7, 1.4, 0.3.
+    \item \cO, 6 configurations: RMSE of one to the mean 0.009 $\Rightarrow$ $N=4000$ cells self-average.
+  \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{E3: UD-SHU at $\chi\ge0.05$ (six periods)}
+\begin{frame}[t]{Study E3: Effect of $\chi$ and $\phi_1$ (Orange, $N=100$, six periods)}
+  \scriptsize
+  \textbf{Question.} How do the stealthiness parameter and the solid fraction shape the spectrum? \textbf{Method.} UD-SHU
+  configurations with $N=100$ (cell \SI{1.46}{\micro m}), solid spheres in air, \cO{} scale and $\tilde n$; pipeline (ii),
+  $N_y=6$ (\cref{sec:conv}).
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.42\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\DB_chi_summary_plots\DB_chi_reflectance_summary.png
+      % SCRIPT  : ROOT\_plot_DB_chi_summary.py   (spectra: ROOT\UD_SHU_DB_chi_screen\FDTD_results_yp6_absorber)
+      \figslot{width=\linewidth,height=0.45\textheight,keepaspectratio}{DB_chi_reflectance_summary.png}
+      \caption{$\chi=0.05$--0.45 at $\phi_1=0.35$.}\label{fig:chi}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.56\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\UD_SHU_DB_phi_screen_chi035\comparative_summary\UD_SHU_DB_phi_sweep_dashboard.png
+      % SCRIPT  : ROOT\_analyze_ud_shu_phi_sweep.py
+      \figslot{width=\linewidth,height=0.45\textheight,keepaspectratio}{UD_SHU_DB_phi_sweep_dashboard.png}
+      \caption{$\phi_1=0.05$--0.45 at $\chi=0.35$: $R$, $A$, $T$, colours.}\label{fig:phi}
+    \end{figure}
+  \end{column}
+  \end{columns}\vspace{-2mm}
+  \begin{itemize}\tightlist
+    \item \key{$\chi\ge0.25$ suppresses the reflectance above $\approx\SI{820}{nm}$}; otherwise the spectra are similar. With
+          $K\propto(\rho\chi)^{1/3}$ (\cref{eq:chi}) a larger $\chi$ widens the stealthy (transparent) range towards long $\lambda$.
+    \item $\phi_1$: $\bar R_{400\text{--}700}=0.17,0.34,0.36,0.33,0.29$ for $\phi_1=0.05$--0.45; the wavelength of maximum $R$ is
+          367, 604, 634, 777, \SI{674}{nm} and absorption rises with $\phi_1$ ($\bar A$ 0.09$\to$0.56).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Study E3: Realisations, and solid spheres versus air spheres}
+  \scriptsize
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.46\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\UD_SHU_DG_ensemble_chi035_phi045\ensemble_summary\DG_ensemble_dashboard.png
+      % SCRIPT  : ROOT\_average_ud_shu_ensemble.py
+      \figslot{width=\linewidth,height=0.42\textheight,keepaspectratio}{DG_ensemble_dashboard.png}
+      \caption{\cB-scaled, $\chi=0.35$, $\phi_1=0.45$: five realisations.}\label{fig:ens}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.52\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\UD_SHU_exact_complement_four_beetles_chi035_yp6\comparative_summary\UD_SHU_direct_vs_complement_reflectance_2x2.png
+      % SCRIPT  : ROOT\_plot_ud_shu_direct_vs_complement.py
+      \figslot{width=\linewidth,height=0.42\textheight,keepaspectratio}{UD_SHU_direct_vs_complement_reflectance_2x2.png}
+      \caption{Solid spheres ($\phi_1=\phi_1^{\mathrm{beetle}}$) vs exact complement.}\label{fig:compl}
+    \end{figure}
+  \end{column}
+  \end{columns}\vspace{-2mm}
+  \begin{itemize}\tightlist
+    \item \key{Single $N=100$ cells are not representative}: across five realisations the pointwise standard deviation of $R$ is 0.07
+          ($\bar R_{400\text{--}700}=0.27$) and the hue spreads over $190^\circ$--$311^\circ$ ($C^\ast=9$--17).
+    \item Solid spheres at the beetle $\phi_1$ place the main band near the tomography for \cO{} (725 vs \SI{734}{nm}) and \cG{}
+          (536 vs \SI{522}{nm}); the complement ($\phi_1=0.59$--0.73, closed pores) red-shifts every band (\cO{} 873, \cB{} 496, \cG{} 658, \cY{} \SI{758}{nm}).
+    \item Both have the same $\chiVt$ (\cref{eq:chiV}): \key{equal spectral density does not mean equal optics} ($\neff$, form factor, connectivity differ).
+  \end{itemize}
+\end{frame}
+
+% =====================================================================================
+\section{Study F: UD-SHU-based minimal surfaces}\label{sec:ms}
+% =====================================================================================
+\begin{frame}[t]{Study F: Design and scaling of volume-matched minimal surfaces}
+  \scriptsize
+  \textbf{Question.} Inverse packings have $M_V<0$ and spherical pores. Does a smooth, nearly minimal interface on the UD-SHU
+  length scale bring the optics closer to the beetle?
+  \textbf{Method.} Interface of the near-touching $N=4000$ UD-SHU packing (dominant component, $128^3$ grid) relaxed with Surface
+  Evolver \cite{brakke1992} towards $H=\tfrac12(\kappa_1+\kappa_2)=0$ at fixed $\phi_1^{\mathrm{beetle}}$ (500 steps, no topology change),
+  voxelised at $522^3$, scaled by its own fitted $\chiVt$ peak (\cref{eq:scale}; $\approx114$ rad/cell).
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\MinimalSurfaceResults\P6_Multicolour_MinimalSurface\independent_relaxation_v2scale_20261210\04_SCALING_AUDIT\spectral_density_scaling_audit.png
+      % SCRIPT  : ROOT\MinimalSurfaceResults\P6_Multicolour_MinimalSurface\independent_relaxation_v2scale_20261210\04_SCALING_AUDIT\reproduce_scaling_audit.py
+      \figslot{width=\linewidth,height=0.43\textheight,keepaspectratio}{spectral_density_scaling_audit.png}
+      \caption{$\chiVt$: tomography (black), old pitch (orange), corrected pitch (blue).}\label{fig:msscale}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.50\textwidth}
+    \begin{table}\caption{Corrected (``v2scale'') and old pitches (\texttt{scaling\_audit\_table.csv}).}\label{tab:mspitch}
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{@{}l c c c@{}}\toprule
+      & pitch (nm) & cell (\si{\micro m}) & old pitch (nm)\\\midrule
+      \cB & 7.722 & 4.03 & 2.15\\
+      \cG & 8.357 & 4.36 & 6.63\\
+      \cY & 10.816 & 5.65 & 6.94\\
+      \cO & 11.408 & 5.95 & 4.68\\\bottomrule
+    \end{tabular}\end{table}
+    {\scriptsize First runs: builder with a shifted peak table and too narrow peak search (superseded). The ``offset'' family
+    used the parent sphere scale and is 12--15\,\% off in $\kst$.}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Study F: Minimal surfaces versus tomography and parent UD-SHU}
+  \scriptsize
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.55\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\MinimalSurfaceResults\P6_Multicolour_MinimalSurface\independent_relaxation_v2scale_20261210\07_PLOTS\tomography-shu-minimal_independent_lambda_normalized.png
+      % SCRIPT  : ROOT\SternotominisVaribailis\SpectraPlots\plot_structural_colour_comparisons_portable_v4.py   (command in ...\independent_relaxation_v2scale_20261210\README.md)
+      \figslot{width=\linewidth,height=0.66\textheight,keepaspectratio}{tomography-shu-minimal_independent_lambda_normalized.png}
+      \caption{Peak-normalised $R$: tomography, parent inverse UD-SHU, minimal surface.}\label{fig:ms}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \begin{table}\caption{From \texttt{four\_family\_metrics.csv} (smoothed, $\sigma=\SI{5}{nm}$).}\label{tab:ms}
+    \setlength{\tabcolsep}{1.8pt}
+    \begin{tabular}{@{}l c c c c@{}}\toprule
+      & \cB & \cG & \cY & \cO\\\midrule
+      \multicolumn{5}{@{}l}{$\lambda_{\mathrm{pk}}$ (nm)}\\
+      tomo. & 494 & 521 & 673 & 735\\
+      MS & 496 & 526 & 571 & 721\\
+      UD-SHU & 493 & 530 & 636 & 714\\\midrule
+      \multicolumn{5}{@{}l}{RMSE of $R/\max R$ to tomo.}\\
+      MS & 0.24 & 0.26 & 0.12 & 0.17\\
+      UD-SHU & 0.18 & 0.19 & 0.12 & 0.13\\\bottomrule
+    \end{tabular}\end{table}
+    {\scriptsize Unsmoothed maxima: 534, 526, 652, \SI{722}{nm}. All runs passed QC (polarisation RMS difference $\le0.02$).}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Study F: Conclusions and discussion}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item With the corrected scale the \key{minimal-surface band covers the tomography peak for all four colours}, but it is a broad
+          plateau: maxima within 2\,\% of each other span \SIrange{495}{534}{nm} (\cB) and \SIrange{569}{652}{nm} (\cY), so
+          $\lambda_{\mathrm{pk}}$ in \cref{tab:ms} is ill-defined there; \cG{} and \cO{} lie within \SI{14}{nm} of the tomography.
+    \item They are \key{not closer in band shape} than their parent inverse UD-SHU (higher peak-normalised RMSE for \cB, \cG, \cO):
+          the bands stay broad with a high short-wavelength plateau (\cref{fig:ms}).
+    \item Structurally they reproduce the beetle's positive $M_V$ and $\phi_1$, but have 4--6$\times$ the genus density and tetrahedral,
+          low-coordinated junctions (\cref{tab:mink,tab:net}). Interface smoothness alone does not make the beetle colour.
+  \end{itemize}
+  \begin{block}{Interpretation}
+    \scriptsize The beetle networks differ from every model in junction density, coordination and bond angle
+    ($\approx90^\circ$ rather than $109.5^\circ$). These, not $\kst$ or the interface curvature, are the candidates for the remaining
+    difference in band width (Q1). A minimal-surface network with fewer, higher-coordinated junctions (e.g.\ seeded from a
+    lower-density point pattern, or I-WP-like) is the next forward-design step.
+  \end{block}
+\end{frame}
+
+% =====================================================================================
+\section{Study G: Colour comparison of all families}\label{sec:colour}
+% =====================================================================================
+\begin{frame}[t]{Study G: Calculated colours in the CIELAB $a^\ast b^\ast$ plane}
+  \scriptsize
+  \textbf{Question.} How far is each family from the beetle colours? \textbf{Method.} \cref{eq:XYZ} for every spectrum; $\dEoo$ to the tomography.
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.60\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\CIELAB_ab_all_families.png
+      % SCRIPT  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\structural_colour_analysis_20261213.py
+      \figslot{width=\linewidth,height=0.58\textheight,keepaspectratio}{CIELAB_ab_all_families.png}
+      \caption{$a^\ast b^\ast$ of all families; fill = calculated sRGB, edge = scale colour.}\label{fig:lab}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+    \begin{table}\caption{$\dEoo$ to the tomography (\texttt{CIELAB\_all\_families.csv}).}\label{tab:dE}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular}{@{}l c c c c@{}}\toprule
+       & \textcolor{cBlue}{\textbf{B}} & \textcolor{cGreen}{\textbf{G}} & \textcolor{cYellow}{\textbf{Y}} & \textcolor{cOrange}{\textbf{O}}\\\midrule
+      Skeleton & 2.8 & 5.3 & 3.4 & 4.1\\
+      Inv.\ MRJ & 12.6 & 13.4 & 17.3 & 19.8\\
+      Inv.\ UD-SHU & 12.9 & 13.1 & 17.4 & 19.7\\
+      Min.\ surface & 16.4 & 16.1 & 16.7 & 20.3\\
+      $\chi{=}0.35$ c. & 16.6 & 21.7 & 13.0 & 20.2\\\midrule
+      Measured & 5.9 & 19.5 & 25.2 & 22.6\\
+      Chitin $\tilde n$ & 1.9 & 2.3 & 9.7 & 10.1\\\bottomrule
+    \end{tabular}\end{table}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Study G: Conclusions and discussion}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item \key{Only the skeletons stay within $\dEoo\approx5$ of the tomography}; all periodic models are $\dEoo=12$--22 away and
+          are lighter ($L^\ast=66$--76, $\chi=0.35$: 58--71, vs 51--64) and, for \cB/\cG, less saturated; for \cY/\cO{} they are more yellow ($b^\ast\approx19$--28).
+    \item Most of that gap is the observable: the \emph{same} tomograms evaluated with hemispherical instead of NA\,0.9 reflectance
+          shift by $\dEoo=9$--16 and $\bar R_{400\text{--}700}$ rises by 40--73\,\% (capture fraction 0.58--0.76;
+          \texttt{tomography\_NA\_vs\_hemispherical\_colour.csv}). Model colours must be compared with total $R$ of the tomography or
+          rerun with pipeline (i).
+    \item Measured colours (relative to a diffuser) are more saturated in \cY{} and \cO{} ($C^\ast=34$, 40) than any simulation;
+          hue agrees for \cB{} and \cY{} (within $15^\circ$), not for \cO{} (tomography nearly grey, $C^\ast=6$) and \cG{} ($L^\ast=87$ vs 64).
+    \item Among the models, inverse MRJ and inverse UD-SHU are indistinguishable in colour; the minimal surfaces are lightest and least
+          saturated for \cB/\cG.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================================
+\section{Limitations}\label{sec:limits}
+% =====================================================================================
+\begin{frame}[t]{Limitations I: real, dispersive and absorbing material}
+  \scriptsize
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.52\textwidth}
+    \begin{figure}
+      % FIGURE  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\Tomography_sampleRI_vs_chitin.png
+      % SCRIPT  : ROOT\SternotominisVaribailis\Report\Sternotomis_variabilis_longhorns_photonic_networks\IntermediateReports\NewAnalysis_20261213\structural_colour_analysis_20261213.py   (spectra: ROOT\FDTD_Reciprocal_NA\SVariabilis_gscale_126\TabulatedSolid_air_126scaled and ...\Chitin_AirVoid_126scaled)
+      \figslot{width=\linewidth,height=0.55\textheight,keepaspectratio}{Tomography_sampleRI_vs_chitin.png}
+      \caption{Tomography $R_{\mathrm{NA}}$ with the sample-specific $\tilde n(\lambda)$ and with lossless chitin.}\label{fig:chitin}
+    \end{figure}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+  \begin{itemize}\tightlist
+    \item All optics in this report use the \key{measured, dispersive and absorbing} $\tilde n(\lambda)$ of each scale (\cref{tab:nk}).
+          This is required to reproduce the \emph{beetle}: absorption below \SI{550}{nm} removes up to 44\,\% (\cY) and 39\,\% (\cO) of $R$
+          and changes their colour by $\dEoo\approx10$ (\cref{fig:chitin,tab:dE}); \cB{} and \cG{} change by $\dEoo\approx2$.
+    \item It also mixes \key{pigment and structure}: a model can look equivalent because absorption masks short-wavelength
+          differences, and a pole--residue fit, a \SI{20}{nm} grid and staircased interfaces interact with $\kappa(\lambda)$.
+  \end{itemize}
+  \end{column}
+  \end{columns}
+  \begin{block}{Recommendation}
+    For a \textbf{general structural-colour study} (Q1, Q3, design beyond the beetle), use a \key{constant, lossless index contrast}
+    ($n_1=1.55$, $n_2=1$): then $R(\lambda)$ depends on $\lst/\lambda$ only (scale invariance), structures can be compared at any scale and the
+    effect of morphology is not confounded with pigment. Keep the beetle $\tilde n(\lambda)$ only for the equivalence test.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Limitations II: simulation set-up and statistics}
+  \footnotesize
+  \begin{itemize}\tightlist
+    \item \textbf{Observable.} $R_{\mathrm{NA}}$ (finite sample, NA\,0.9) and total $R$ (periodic cell) differ by $\dEoo\approx9$--16
+          (\cref{sec:colour}); absolute reflectances across the two pipelines are not comparable.
+    \item \textbf{Thickness and periods.} Models: one $\approx17$--$19\,\lst$ cell (expected $\dEoo\approx1$--3, \cref{sec:conv});
+          $\chi=0.35$ runs: six repeated cells, which add coherent Fabry--P\'erot fringes of a periodic stack. The beetle samples are only
+          8--15\,$\lst$ thick.
+    \item \textbf{Grid.} \SI{20}{nm} (MRJ \SI{25}{nm}) gives 11--16 cells per $\lst$; \SI{20}{} vs \SI{15}{nm} not yet tested.
+    \item \textbf{Statistics.} One tomogram per colour; one MRJ and one $\chi=0.002$ UD-SHU configuration per colour
+          (\cO: six, self-averaging); $N=100$ UD-SHU cells vary strongly between realisations (\cref{fig:ens}).
+    \item \textbf{Matching.} Models match $\kst$ (all) and $\phi_1$ (skeleton, minimal surface, $\chi=0.35$ direct) but not both for
+          MRJ and inverse UD-SHU ($\phi_1=0.38$, 0.37). The tomography scale (1.26) is a fit (\cref{sec:tomo}).
+    \item \textbf{Structure estimators.} Coordination depends on the skeleton algorithm (\cref{sec:struct}); Minkowski estimators
+          carry $\approx2\,\%$ digitisation bias.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================================
+\section{Summary and outlook}\label{sec:summary}
+% =====================================================================================
+\begin{frame}[t]{Summary}
+  \scriptsize
+  \begin{table}\caption{Equivalence of each family to the beetle tomography (colour-averaged; $\dEoo$ from \cref{tab:dE}).}\label{tab:summary}
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}l c c l c l@{}}\toprule
+    Family & $\kst$ & $\phi_1$ & $\lambda_{\mathrm{pk}}$ within 3\,\% & $\langle\dEoo\rangle$ & main structural mismatch\\\midrule
+    Skeleton & \checkmark & \checkmark & B, O (G, Y: $\le5\,\%$) & 3.9 & $M_V$ $-28$ to $-49\,\%$\\
+    Inverse MRJ & \checkmark & 0.38 & B, O & 15.8 & $M_V<0$; $\langle Z\rangle$, junction density\\
+    Inverse UD-SHU & \checkmark & 0.37 & B (O: 3.1\,\%) & 15.8 & $M_V<0$; genus 1.5--2.4$\times$\\
+    UD-SHU min.\ surface & \checkmark & \checkmark & G, O (B, Y: plateau) & 17.4 & genus 4--6$\times$; $\langle Z\rangle$\\
+    $\chi=0.35$ complement & \checkmark & $1-\phi_1$ & none & 17.9 & closed pores\\\bottomrule
+  \end{tabular}\end{table}
+  \begin{itemize}\tightlist
+    \item $\lst$ sets the band position of every family (Q1); no model reproduces band width and lightness.
+    \item \key{Volume-matched skeletons are optical equivalents}; the periodic models match the band position for \cB{} and \cO{} but not its
+          shape, and lie $\dEoo=12$--20 away, largely because of the observable.
+    \item Beetle networks have \key{fewer, more highly connected junctions with $\approx90^\circ$ bond angles} than all models.
+    \item No signature of sphere contact; equal $\chiVt$ (phase complement) does not imply equal optics.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Outlook}
+  \footnotesize
+  \begin{enumerate}\tightlist
+    \item \textbf{Same observable}: run the model families through pipeline (i) (finite sample, NA\,0.9) or report total $R$ of the
+          tomograms, before ranking models by colour.
+    \item \textbf{Constant index}: repeat the model comparison with $n_1=1.55$, $n_2=1$, lossless, for the structure--colour questions.
+    \item \textbf{Volume- and coordination-matched models}: MRJ at $\phi_1^{\mathrm{beetle}}$; networks with lower junction density and
+          $Z\ge4$ (e.g.\ Delaunay-centroidal or I-WP-like networks from stealthy patterns \cite{florescu2009}).
+    \item \textbf{Statistics}: several configurations per model; for $N=100$ cells, larger $N$ instead of more periods.
+    \item \textbf{Numerics}: \SI{15}{nm} grid check; thickness study for one-period models.
+    \item \textbf{Scale}: resolve 1.18 (SAXS) versus 1.26 (spectra).
+    \item \textbf{Figure of merit}: saturation and brightness relative to the optimal colour of the same hue, as objective for inverse design.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+  \printbibliography[heading=none]
+\end{frame}
+
+% =====================================================================================
+\appendix
+\section*{Backup}
+% =====================================================================================
+\begin{frame}[t]{Backup: absolute reflectance of tomography, inverse MRJ and inverse UD-SHU}
+  \begin{figure}
+    % FIGURE  : ROOT\SternotominisVaribailis\SpectraPlots\tomography-mrj-shu_lambda_absolute.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\SpectraPlots\plot_structural_colour_comparisons.py
+    \figslot{width=\textwidth,height=0.72\textheight,keepaspectratio}{tomography-mrj-shu_lambda_absolute.png}
+    \caption{Absolute $R$: tomography ($R_{\mathrm{NA}}$, \cref{eq:RNA}) and models (total $R$, \cref{eq:Rper}).}\label{fig:absR}
+  \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Backup: absolute reflectance of the minimal surfaces}
+  \begin{figure}
+    % FIGURE  : ROOT\MinimalSurfaceResults\P6_Multicolour_MinimalSurface\independent_relaxation_v2scale_20261210\07_PLOTS\tomography-shu-minimal_independent_lambda_absolute.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\SpectraPlots\plot_structural_colour_comparisons_portable_v4.py
+    \figslot{width=\textwidth,height=0.72\textheight,keepaspectratio}{tomography-shu-minimal_independent_lambda_absolute.png}
+    \caption{Absolute $R$ of tomography, parent inverse UD-SHU and minimal surfaces.}\label{fig:absMS}
+  \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Backup: half-volume and per-axis structural lengths (Study A)}
+  \begin{figure}
+    % FIGURE  : ROOT\SternotominisVaribailis\SpectralDensity_Results\Voxel126A\comparison_half_volume_principal_axis_peak_lengths.png
+    % SCRIPT  : ROOT\SternotominisVaribailis\analyze_spectral_density_principal_axes.py   (run on 3D_Binary\*.tif with voxel 0.0126 um; settings in Voxel126A\run_summary.json)
+    \figslot{width=\textwidth,height=0.33\textheight,keepaspectratio}{comparison_half_volume_principal_axis_peak_lengths.png}
+    \caption{Peak lengths $2\pi/k$ along each axis (double cones, $30^\circ$) for the upper and lower half of each tomogram (\SI{12.6}{nm} voxels).}\label{fig:halves}
+  \end{figure}\vspace{-2mm}
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{0.46\textwidth}\scriptsize
+  \begin{table}\caption{Per-axis length (nm), mean of halves; $y$ = normal.}\label{tab:axes}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l c c c c@{}}\toprule
+     & $x$ & $y$ & $z$ & max/min\\\midrule
+    \cB & 216 & 229 & 237 & 1.10\\
+    \cG & 241 & 234 & 258 & 1.10\\
+    \cY & 324 & 326 & 302 & 1.08\\
+    \cO & 338 & 325 & 303 & 1.12\\\bottomrule
+  \end{tabular}\end{table}
+  \end{column}
+  \begin{column}{0.52\textwidth}\scriptsize
+  \begin{itemize}\tightlist
+    \item Upper vs lower half (radial peak): \cB{} upper half 11\,\% shorter (210 vs \SI{237}{nm}); \cG, \cY, \cO{} equal within one bin.
+    \item $k$ bins are 1.4--1.7 rad/\si{\micro m} wide ($\approx$6--7\,\% in length): smaller differences are not resolved.
+    \item The longest axis differs between scales ($z$, $z$, $y$/$x$, $x$), so the anisotropy has no common direction.
+  \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Backup: inverse MRJ versus measured reflectance}
+  \begin{figure}
+    % FIGURE  : ROOT\MRJ_inverse_four_beetles_comparative_summary\MRJ_vs_measured_100x_normalized.png
+    % SCRIPT  : ROOT\plot_mrj_comparisons.py
+    \figslot{width=\textwidth,height=0.72\textheight,keepaspectratio}{MRJ_vs_measured_100x_normalized.png}
+    \caption{Peak-normalised inverse-MRJ $R$ and measured 100$\times$ reflectance.}\label{fig:mrjmeas}
+  \end{figure}
+\end{frame}
+
+% (figure upload list: see the % FIGURE comments above each figure, and the list in the header)
+
+
+\end{document}

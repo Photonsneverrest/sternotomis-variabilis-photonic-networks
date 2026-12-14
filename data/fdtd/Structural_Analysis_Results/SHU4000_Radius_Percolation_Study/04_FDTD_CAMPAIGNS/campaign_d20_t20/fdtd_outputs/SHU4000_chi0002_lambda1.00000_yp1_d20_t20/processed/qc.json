@@ -1,0 +1,14 @@
+{
+  "boundary": "absorber",
+  "polarizations": "both",
+  "valid_reference_fraction": 1.0,
+  "physical_fraction": 1.0,
+  "minimum_R": 0.10707288725612954,
+  "maximum_R": 0.3373528631777789,
+  "minimum_T": 0.022234601168533336,
+  "maximum_T": 0.8612501450885184,
+  "minimum_A": 0.03067427519962468,
+  "maximum_A": 0.8544101128191363,
+  "polarization_R_rms_difference": 0.013013732780573587,
+  "accepted": true
+}

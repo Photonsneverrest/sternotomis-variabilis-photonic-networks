@@ -1,0 +1,31 @@
+name: reproduce-light
+# Runs the unit tests and the parts of the analysis that finish within a few minutes
+# (point pattern and colour analysis), and compares them with the reference tables.
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: pytest -q tests
+      - run: |
+          mkdir -p results/tables
+          cp results/reference_20261213/spectral_density_peaks_all_families.csv results/tables/
+          python scripts/20_point_pattern.py
+          python scripts/30_colour_analysis.py
+          python scripts/50_figures.py
+      - name: compare the recomputed colour and point-pattern tables
+        run: |
+          python - <<'EOF'
+          import subprocess, sys
+          r = subprocess.run([sys.executable, "scripts/90_verify_against_reference.py", "--rtol", "1e-4"], capture_output=True, text=True)
+          print(r.stdout)
+          names = ["CIELAB_all_families", "tomography_NA_vs_hemispherical", "UDSHU_DB_chi005_period_convergence",
+                   "scale_factor_SAXS", "SHU4000_chi0002_structure_factor"]
+          bad = [l for l in r.stdout.splitlines() if l.startswith(("DIFF", "ROWS")) and any(n in l for n in names)]
+          sys.exit(1 if bad else 0)
+          EOF

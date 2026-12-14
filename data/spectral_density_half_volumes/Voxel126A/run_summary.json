@@ -1,0 +1,33 @@
+{
+  "analyzed": [
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\DarkGreen.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\DarkGreen_LowerHalf.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\DarkGreen_UpperHalf.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\DB.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\DB_LowerHalf.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\DB_UpperHalf.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\Turquoise.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\Turquoise_LowerHalf.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\Turquoise_UpperHalf.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\Yellow.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\Yellow_LowerHalf.tif",
+    "C:\\Users\\SchwarzN\\OneDrive - Université de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\3D_Binary\\Yellow_UpperHalf.tif"
+  ],
+  "failures": [],
+  "settings": {
+    "voxel_um": [
+      0.0126,
+      0.0126,
+      0.0126
+    ],
+    "solid_value": null,
+    "bins": 300,
+    "window": "none",
+    "tukey_alpha": 0.25,
+    "min_fit_bins": 6,
+    "max_fit_bins": 14,
+    "min_modes_per_fit_bin": 20,
+    "cone_half_angle_deg": 30.0,
+    "workers": -1
+  }
+}

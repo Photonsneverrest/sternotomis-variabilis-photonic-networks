@@ -1,0 +1,137 @@
+{
+  "input": {
+    "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\UD_SHU_DB_phi_screen_chi035\\periodic_chi0.35_phi0.05_idx00606_DB\\unit_cell.tif",
+    "sha256": "fccc32ccc05a214795b712065f927f20c3d39fae34195c074b40dbfad231e472",
+    "shape_zyx": [
+      116,
+      116,
+      116
+    ],
+    "solid_fraction": 0.04999115892410513
+  },
+  "source_metadata": {
+    "source": {
+      "center_file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SamDawley_ReferenceStructures\\ud_shu_configurations\\ud_shu_chi0.35_phi0.05\\harvest-chi0.35-phi0.05_idx00606.txt",
+      "sha256": "b916b1db7525744e5588cf8d57b22f48273aa7a8262b4f1948111d972b8e47db",
+      "chi": 0.35,
+      "phi_folder": 0.05,
+      "index": 606,
+      "N": 100
+    },
+    "target": {
+      "sample": "DB",
+      "target_solid_fraction": 0.05,
+      "target_peak_k_rad_per_um": 19.397647146996803,
+      "target_peak_length_nm": 323.91481603748866
+    },
+    "peak_matching": {
+      "basis": "spectral-density proxy S(q)|F(qR)|^2",
+      "q_peak_dimensionless": 6.091520575358852,
+      "scale_um_per_unit": 0.31403399232890766,
+      "physical_peak_k_rad_per_um": 19.397647146996803
+    },
+    "periodic_cell": {
+      "periodic_axes_original": [
+        "x",
+        "y",
+        "z"
+      ],
+      "fdtd_periodic_axes": [
+        "x",
+        "z"
+      ],
+      "finite_slab_axis": "y",
+      "cell_um_xyz": [
+        1.457616672168699,
+        1.457616672168699,
+        1.457616672168699
+      ],
+      "shape_zyx": [
+        116,
+        116,
+        116
+      ],
+      "voxel_nm_xyz": [
+        12.565660966971542,
+        12.565660966971542,
+        12.565660966971542
+      ],
+      "target_voxel_nm": 12.6,
+      "solid_fraction": 0.04999115892410513,
+      "target_solid_fraction": 0.05,
+      "sphere_radius_nm_analytic": 71.76903808365222,
+      "boundary_wrapping": "minimum-image periodic distance"
+    },
+    "fdtd": {
+      "y_periods": 6,
+      "slab_thickness_um": 8.745700033012193
+    }
+  },
+  "geometry": {
+    "cell_um_xyz": [
+      1.457616672172,
+      8.745700033032,
+      1.457616672172
+    ],
+    "slab_y_periods": 6,
+    "slab_thickness_um": 8.745700033032,
+    "source_y_um": 4.872850016516,
+    "reflection_monitor_y_um": 4.622850016516,
+    "transmission_monitor_y_um": -4.622850016516,
+    "boundary_x": "periodic",
+    "boundary_y": "absorber",
+    "boundary_z": "periodic"
+  },
+  "solid_material": {
+    "mode": "tabulated",
+    "file": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\OpticalComputations\\RI_DB.txt",
+    "fit": {
+      "method": "proven reciprocal-NA FastDispersionFitter procedure",
+      "fit_range_mode": "monitor",
+      "fit_interval_nm": [
+        365.0,
+        950.0
+      ],
+      "weighted_rms": 0.00022328597015146412,
+      "pole_count": 2,
+      "n_rmse": 0.000623426790904606,
+      "k_rmse": 2.5392461865126118e-05,
+      "n_max_abs_error": 0.0028205660708870983,
+      "k_max_abs_error": 8.848139945031794e-05,
+      "minimum_imaginary_permittivity": 0.0011687930311787948,
+      "passive_over_fit_band": true
+    },
+    "max_poles": 6,
+    "lossless": false
+  },
+  "fluid_material": {
+    "mode": "fixed",
+    "n": 1.0,
+    "lossless": true
+  },
+  "environment_n": 1.0,
+  "numerics": {
+    "grid_dl_nm": 20.0,
+    "run_time_ps": 20.0,
+    "shutoff": 0.0,
+    "absorbing_boundary": "absorber",
+    "pml_layers": 12,
+    "absorber_layers": 40,
+    "air_buffer_um": 1.0,
+    "polarizations": "both"
+  },
+  "physics": {
+    "illumination": "normal incidence -y infinite plane wave",
+    "periodic_axes": [
+      "x",
+      "z"
+    ],
+    "finite_axis": "y",
+    "R": "reference-subtracted net flux above slab / incident reference flux",
+    "T": "sample flux below slab / reference flux below slab",
+    "A": "1-R-T",
+    "NA_limitation": "none; total power per periodic cell"
+  },
+  "python": "3.11.14",
+  "tidy3d": "2.12.0"
+}

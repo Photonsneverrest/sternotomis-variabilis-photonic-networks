@@ -1,0 +1,128 @@
+{
+  "input": {
+    "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\Skeletons\\Y_PrunedSkeleton_122nm.xlsx",
+    "sha256": "94cee26f29f07eef527f7f2507938cb8af69158c683ee3b3824465fdb900cf70",
+    "workbook_sheets": [
+      "Nodes",
+      "Points",
+      "Segments"
+    ]
+  },
+  "representation": {
+    "description": "Capsule-like strut network from Euclidean distance to a densely sampled centerline.",
+    "node_junction_model": "Overlapping strut capsules merge automatically; no separate oversized node spheres.",
+    "fill_construction": "uniform-radius core plus deterministic partial tied boundary shell",
+    "fill_mode": "exact",
+    "boundary_radius_nm": 50.0,
+    "nominal_diameter_nm": 100.0,
+    "target_solid_fill_fraction": 0.26960789977213484,
+    "target_fill_source": {
+      "mode": "analysis_metadata",
+      "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectralDensity_Results\\Voxel126A\\Yellow\\analysis_metadata.json",
+      "sha256": "45a42e43f0b948a642ade19ae725c165a21de41106c0b2e5c2d0c4097d6f6147",
+      "sample": "Yellow",
+      "json_key": "solid_volume_fraction"
+    },
+    "achieved_solid_fill_fraction": 0.26960789926131584,
+    "absolute_fill_error": 5.10818998211704e-10,
+    "fill_fraction_denominator": "all voxels in the selected simulation bounds"
+  },
+  "grid": {
+    "array_axis_order": "zyx",
+    "shape_zyx": [
+      517,
+      358,
+      403
+    ],
+    "shape_xyz": [
+      403,
+      358,
+      517
+    ],
+    "voxel_size_nm_xyz": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "origin_nm_xyz": [
+      533.8253174,
+      5555.319824,
+      122.2361755
+    ],
+    "upper_bound_nm_xyz": [
+      4563.8253174,
+      9135.319824,
+      5292.2361755
+    ],
+    "physical_size_nm_xyz": [
+      4030.0,
+      3580.0,
+      5170.0
+    ],
+    "bounds_mode": "automatic_skeleton_bounds_plus_padding",
+    "padding_nm": 0.0,
+    "solid_voxel_count": 20109961,
+    "total_voxel_count": 74589658,
+    "export_inverted": false,
+    "export_solid_value": 1
+  },
+  "skeleton_validation": {
+    "node_count": 5540,
+    "point_count": 25720,
+    "segment_count": 12860,
+    "self_loop_count": 0,
+    "duplicate_node_pair_count": 0,
+    "graph_component_count": 1,
+    "graph_component_sizes_descending": [
+      5540
+    ],
+    "isolated_node_count": 0,
+    "reported_coordination_mismatch_count": 0,
+    "reported_coordination_mismatch_examples": [],
+    "endpoint_error_sum_nm_max": 0.0,
+    "segment_length_nm": {
+      "min": 122.34448105115611,
+      "median": 234.40261430406187,
+      "mean": 239.72224724004792,
+      "max": 584.5078005425917,
+      "total": 3082828.099507016
+    },
+    "degree_computed": {
+      "min": 1,
+      "median": 5.0,
+      "mean": 4.64259927797834,
+      "max": 13
+    }
+  },
+  "voxelization_diagnostics": {
+    "centerline_voxel_count": 379891,
+    "sampled_centerline_point_count_before_deduplication": 900027,
+    "sampled_points_outside_bounds": 0,
+    "centerline_step_fraction_of_voxel": 0.35,
+    "binary_connected_component_count_26_neighbor": 1,
+    "voxel_face_surface_area_nm2": 993267800.0
+  },
+  "search": {
+    "radius_min_nm": 0.0,
+    "radius_max_nm_requested": null,
+    "fill_tolerance": 0.0005,
+    "radius_tolerance_nm": 0.05,
+    "iterations": 5,
+    "exact_shell_diagnostics": {
+      "target_voxel_count_rounded": 20109961,
+      "selected_voxel_count": 20109961,
+      "threshold_radius_nm": 50.0,
+      "strictly_inside_voxel_count": 19432220,
+      "tied_boundary_shell_voxel_count": 1005497,
+      "selected_boundary_shell_voxel_count": 677741,
+      "selected_boundary_shell_fraction": 0.6740358250695925,
+      "discrete_fill_quantum": 1.3406684342218059e-08
+    },
+    "shell_seed": 0
+  },
+  "runtime_seconds": 25.677252769470215,
+  "software": {
+    "python": "3.12.15",
+    "numpy": "1.26.4"
+  }
+}

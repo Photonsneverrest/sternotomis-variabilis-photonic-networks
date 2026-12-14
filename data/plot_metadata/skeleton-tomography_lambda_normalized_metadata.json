@@ -1,0 +1,132 @@
+{
+  "panels": {
+    "Blue": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\DG_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 494.5637583892617,
+          "peak_value": 0.3485052575922566,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Skeleton\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_Skeletons_gscale_126\\DG_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 494.5637583892617,
+          "peak_value": 0.3136753659555297,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    },
+    "Green": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\T_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 522.0469798657718,
+          "peak_value": 0.4422952729620756,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Skeleton\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_Skeletons_gscale_126\\T_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 506.3422818791947,
+          "peak_value": 0.4155229339428905,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    },
+    "Yellow": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\Y_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 675.1677852348994,
+          "peak_value": 0.3836999919201592,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Skeleton\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_Skeletons_gscale_126\\Y_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 643.7583892617449,
+          "peak_value": 0.3692198025942014,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    },
+    "Orange": {
+      "Tomography\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_gscale_126\\TabulatedSolid_air_126scaled\\DB_air_gscale126_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 734.0604026845638,
+          "peak_value": 0.2996694806607698,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      },
+      "Skeleton\nFDTD": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\FDTD_Reciprocal_NA\\SVariabilis_Skeletons_gscale_126\\DB_skeleton_air_snk_fn1_e1_R0.9_T0.8_g1.26_d20_t6\\processed\\spectra.csv",
+        "peak": {
+          "peak_x": 726.2080536912752,
+          "peak_value": 0.2892842869551477,
+          "norm_min": 365.0,
+          "norm_max": 950.0
+        },
+        "x_unit": "nm",
+        "q_mapping": null
+      }
+    }
+  },
+  "preset": "skeleton-tomography",
+  "axis": "lambda",
+  "x_limits": [
+    365.0,
+    950.0
+  ],
+  "normalization_range": [
+    365.0,
+    950.0
+  ],
+  "created_utc": "2026-10-29T05:33:51.966495+00:00",
+  "script": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectraPlots\\plot_structural_colour_comparisons.py",
+  "sample_order": [
+    "Blue",
+    "Green",
+    "Yellow",
+    "Orange"
+  ],
+  "colors": {
+    "Blue": "#36808A",
+    "Green": "#9BD4B0",
+    "Yellow": "#E5B700",
+    "Orange": "#C47429"
+  },
+  "line_width": 3.2,
+  "font_size": 21.0,
+  "legend_size": 19.0,
+  "output_files": [
+    "skeleton-tomography_lambda_normalized.png",
+    "skeleton-tomography_lambda_normalized.pdf",
+    "skeleton-tomography_lambda_normalized.svg"
+  ]
+}

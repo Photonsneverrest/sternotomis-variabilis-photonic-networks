@@ -1,0 +1,11 @@
+name: sternotomis-spectral
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - scipy>=1.11
+  - matplotlib>=3.8
+  - tifffile>=2024.1
+  - imagecodecs
+  - pip

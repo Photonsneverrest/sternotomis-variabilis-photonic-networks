@@ -1,0 +1,434 @@
+[
+ {
+  "family": "Tomography",
+  "colour": "Blue",
+  "file": "tomography/Blue.tif",
+  "shape_zyx": [
+   258,
+   150,
+   290
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.41084291187739463,
+  "source": "SternotominisVaribailis/3D_Binary/DarkGreen.tif",
+  "source_solid_value": 255,
+  "source_sha256": "82171eef966788c307e5ce77545e83b33b67dd932d6f4d94e9c449be764a45cc",
+  "note": "FIB-SEM reconstruction, 10 nm voxels rescaled by 1.26 (isotropic)"
+ },
+ {
+  "family": "Tomography",
+  "colour": "Green",
+  "file": "tomography/Green.tif",
+  "shape_zyx": [
+   296,
+   288,
+   234
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.3684701829233079,
+  "source": "SternotominisVaribailis/3D_Binary/Turquoise.tif",
+  "source_solid_value": 255,
+  "source_sha256": "996ed881f357442439046c66d45bcafea28fe5aa69ec93ae8a326d383f829031",
+  "note": "FIB-SEM reconstruction, 10 nm voxels rescaled by 1.26 (isotropic)"
+ },
+ {
+  "family": "Tomography",
+  "colour": "Yellow",
+  "file": "tomography/Yellow.tif",
+  "shape_zyx": [
+   518,
+   359,
+   404
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.26960789977213484,
+  "source": "SternotominisVaribailis/3D_Binary/Yellow.tif",
+  "source_solid_value": 255,
+  "source_sha256": "3f0229e0cae341ec9d8d382fb8ae9d0bdba093d20e2df21200fda9bd4557a93b",
+  "note": "FIB-SEM reconstruction, 10 nm voxels rescaled by 1.26 (isotropic)"
+ },
+ {
+  "family": "Tomography",
+  "colour": "Orange",
+  "file": "tomography/Orange.tif",
+  "shape_zyx": [
+   339,
+   206,
+   385
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.38664019201006916,
+  "source": "SternotominisVaribailis/3D_Binary/DB.tif",
+  "source_solid_value": 255,
+  "source_sha256": "8cc563a878857d4797a706bb595ec79434759164c7e5770739d25ea0744d2858",
+  "note": "FIB-SEM reconstruction, 10 nm voxels rescaled by 1.26 (isotropic)"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Blue",
+  "file": "skeleton/Blue.tif",
+  "shape_zyx": [
+   257,
+   150,
+   289
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.4108428814418878,
+  "source": "SternotominisVaribailis/Skeletons/Skeleton_DG_autoFF/network.tif",
+  "source_solid_value": 255,
+  "source_sha256": "b8d3fae974bfcaaa2b4f27b19dda5c0e4f923d62c41f804ec3dc37663d26d9e3",
+  "note": "Avizo skeleton dressed with uniform capsule struts, phi matched"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Green",
+  "file": "skeleton/Green.tif",
+  "shape_zyx": [
+   295,
+   287,
+   233
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.3684701812672971,
+  "source": "SternotominisVaribailis/Skeletons/Skeleton_T_autoFF/network.tif",
+  "source_solid_value": 255,
+  "source_sha256": "fc7855519b38722ae3b96d4829337cfc0f5dac719a63df9065922501c7d3457b",
+  "note": "Avizo skeleton dressed with uniform capsule struts, phi matched"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Yellow",
+  "file": "skeleton/Yellow.tif",
+  "shape_zyx": [
+   517,
+   358,
+   403
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.26960789926131584,
+  "source": "SternotominisVaribailis/Skeletons/Skeleton_Y_autoFF/network.tif",
+  "source_solid_value": 255,
+  "source_sha256": "2c705f64669b464f2cea3734aa632203a02fe4a4d1173608fa0168e9263c4369",
+  "note": "Avizo skeleton dressed with uniform capsule struts, phi matched"
+ },
+ {
+  "family": "Skeleton",
+  "colour": "Orange",
+  "file": "skeleton/Orange.tif",
+  "shape_zyx": [
+   338,
+   205,
+   384
+  ],
+  "pitch_nm": 12.6,
+  "solid_value": 1,
+  "periodic": false,
+  "phi_solid": 0.3866402003054794,
+  "source": "SternotominisVaribailis/Skeletons/Skeleton_DB_autoFF/network.tif",
+  "source_solid_value": 255,
+  "source_sha256": "5c3c09c03dfc6d88f75aa456e64d028154fcb8bca25776d9aa450d81c1debd85",
+  "note": "Avizo skeleton dressed with uniform capsule struts, phi matched"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Blue",
+  "file": "inverse_mrj/Blue.tif",
+  "shape_zyx": [
+   256,
+   256,
+   256
+  ],
+  "pitch_nm": 16.057882401762143,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.37913447618484497,
+  "source": "MRJ_inverse_other_beetles_idx0000/DarkGreen/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "194ed0e88d47dff8944b32f8045e9ab5069a7ed8981279ed530a9c24fe1db9c0",
+  "note": "complement of jammed MRJ (N=5000), 2x majority-downsampled"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Green",
+  "file": "inverse_mrj/Green.tif",
+  "shape_zyx": [
+   256,
+   256,
+   256
+  ],
+  "pitch_nm": 17.43303899761197,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.37913447618484497,
+  "source": "MRJ_inverse_other_beetles_idx0000/Turquoise/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "194ed0e88d47dff8944b32f8045e9ab5069a7ed8981279ed530a9c24fe1db9c0",
+  "note": "complement of jammed MRJ (N=5000), 2x majority-downsampled"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Yellow",
+  "file": "inverse_mrj/Yellow.tif",
+  "shape_zyx": [
+   256,
+   256,
+   256
+  ],
+  "pitch_nm": 23.38633785980012,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.37913447618484497,
+  "source": "MRJ_inverse_other_beetles_idx0000/Yellow/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "194ed0e88d47dff8944b32f8045e9ab5069a7ed8981279ed530a9c24fe1db9c0",
+  "note": "complement of jammed MRJ (N=5000), 2x majority-downsampled"
+ },
+ {
+  "family": "Inverse MRJ",
+  "colour": "Orange",
+  "file": "inverse_mrj/Orange.tif",
+  "shape_zyx": [
+   256,
+   256,
+   256
+  ],
+  "pitch_nm": 23.407906627709142,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.37913447618484497,
+  "source": "MRJ_inverse_DB_jammed_idx0000/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "194ed0e88d47dff8944b32f8045e9ab5069a7ed8981279ed530a9c24fe1db9c0",
+  "note": "complement of jammed MRJ (N=5000), 2x majority-downsampled"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Blue",
+  "file": "inverse_udshu/Blue.tif",
+  "shape_zyx": [
+   190,
+   190,
+   190
+  ],
+  "pitch_nm": 20.020676013513295,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.37005233999125237,
+  "source": "FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/03_CANDIDATE_GEOMETRIES/selected_multicolour_20261202_111636/Blue_cfg0000/sphere_air/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "f298918cde704d5734e7dd67753dfd2afabf714126c088ec947feabaa5b3d6ff",
+  "note": "UD-SHU N=4000 chi=0.002, air spheres at contact radius"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Green",
+  "file": "inverse_udshu/Green.tif",
+  "shape_zyx": [
+   205,
+   205,
+   205
+  ],
+  "pitch_nm": 20.037540850305646,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.3699943993848029,
+  "source": "FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/03_CANDIDATE_GEOMETRIES/selected_multicolour_20261202_111636/Green_cfg0000/sphere_air/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "043ccb6324a6882467295907d5f5fe2c061ead83940904ce94332d7d9a77d9d7",
+  "note": "UD-SHU N=4000 chi=0.002, air spheres at contact radius"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Yellow",
+  "file": "inverse_udshu/Yellow.tif",
+  "shape_zyx": [
+   268,
+   268,
+   268
+  ],
+  "pitch_nm": 20.022397296802094,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.3700645836588942,
+  "source": "FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/03_CANDIDATE_GEOMETRIES/selected_multicolour_20261202_111636/Yellow_cfg0000/sphere_air/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "536d2586dbf385c77e4b6ad007223c836208e3f3f8e8ab9e4ea9c051fb2ca219",
+  "note": "UD-SHU N=4000 chi=0.002, air spheres at contact radius"
+ },
+ {
+  "family": "Inverse UD-SHU",
+  "colour": "Orange",
+  "file": "inverse_udshu/Orange.tif",
+  "shape_zyx": [
+   280,
+   280,
+   280
+  ],
+  "pitch_nm": 19.98235362371359,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.3700114340379009,
+  "source": "FDTD_Periodic_UnitCells/SHU4000_Multicolour_Corrected/02_SCALE_OPTIMIZATION/Orange_cfg0000_peakfit_20261201_153558/sphere_air/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "0c1174062cdcd10984b385908ce4d9f471750f305f77071a8a007a57a7f6f0ca",
+  "note": "UD-SHU N=4000 chi=0.002, air spheres at contact radius"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Blue",
+  "file": "udshu_minimal_surface/Blue.tif",
+  "shape_zyx": [
+   522,
+   522,
+   522
+  ],
+  "pitch_nm": 7.7219299172636795,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.41084291440838794,
+  "source": "MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/01_GEOMETRIES/DarkGreen/P6_G2_DarkGreen_independent_relaxed_g522.tif",
+  "source_solid_value": 0,
+  "source_sha256": "11a3cc6fabde15af02f50a15f64d1149e93c710f1cb72be92f1195a037f22c5a",
+  "note": "Surface-Evolver-relaxed UD-SHU interface (v2scale)"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Green",
+  "file": "udshu_minimal_surface/Green.tif",
+  "shape_zyx": [
+   522,
+   522,
+   522
+  ],
+  "pitch_nm": 8.357115873020703,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.3684701849835494,
+  "source": "MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/01_GEOMETRIES/Turquoise/P6_G2_Turquoise_independent_relaxed_g522.tif",
+  "source_solid_value": 0,
+  "source_sha256": "4bb1d4e9bd839ecf11b81d8442c54a695163c6a5f633c64f13d455c5c5a1ec1d",
+  "note": "Surface-Evolver-relaxed UD-SHU interface (v2scale)"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Yellow",
+  "file": "udshu_minimal_surface/Yellow.tif",
+  "shape_zyx": [
+   522,
+   522,
+   522
+  ],
+  "pitch_nm": 10.816433684153116,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.269607900208672,
+  "source": "MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/01_GEOMETRIES/Yellow/P6_G2_Yellow_independent_relaxed_g522.tif",
+  "source_solid_value": 0,
+  "source_sha256": "d97d3a4a41f3b18c816a4f2cc863e0f0a05281d0b60a51b25e1d57d8702a2497",
+  "note": "Surface-Evolver-relaxed UD-SHU interface (v2scale)"
+ },
+ {
+  "family": "UD-SHU minimal surface",
+  "colour": "Orange",
+  "file": "udshu_minimal_surface/Orange.tif",
+  "shape_zyx": [
+   522,
+   522,
+   522
+  ],
+  "pitch_nm": 11.407693978066414,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.3866401927581983,
+  "source": "MinimalSurfaceResults/P6_Multicolour_MinimalSurface/independent_relaxation_v2scale_20261210/01_GEOMETRIES/DB/P6_G2_DB_independent_relaxed_g522.tif",
+  "source_solid_value": 0,
+  "source_sha256": "cbaa114453fba5eb3f27f988fe652f2aed225fbab92a0fdfcf39e7878c5227e5",
+  "note": "Surface-Evolver-relaxed UD-SHU interface (v2scale)"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Blue",
+  "file": "udshu_chi035_complement/Blue.tif",
+  "shape_zyx": [
+   79,
+   79,
+   79
+  ],
+  "pitch_nm": 12.6573250269107,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.5891217530459051,
+  "source": "UD_SHU_exact_complement_four_beetles_chi035_yp6/DarkGreen_exact_complement/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "5884b99959de407732f63c6245e4eb5e04f01f884ed3edb6115aee9dd2439c89",
+  "note": "exact phase complement of chi=0.35, N=100 UD-SHU spheres"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Green",
+  "file": "udshu_chi035_complement/Green.tif",
+  "shape_zyx": [
+   86,
+   86,
+   86
+  ],
+  "pitch_nm": 12.622791279226268,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.6314035242179934,
+  "source": "UD_SHU_exact_complement_four_beetles_chi035_yp6/Turquoise_exact_complement/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "d0c142439397c6d6fb7eb15078d6635789a4819bd41ca7ef8ee716adc4805cce",
+  "note": "exact phase complement of chi=0.35, N=100 UD-SHU spheres"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Yellow",
+  "file": "udshu_chi035_complement/Yellow.tif",
+  "shape_zyx": [
+   116,
+   116,
+   116
+  ],
+  "pitch_nm": 12.554082578979374,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.730392671901267,
+  "source": "UD_SHU_exact_complement_four_beetles_chi035_yp6/Yellow_exact_complement/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "38f1e5417e94073f6dc23f083adbbef91a733252f1611c9b950faa684e6f40a3",
+  "note": "exact phase complement of chi=0.35, N=100 UD-SHU spheres"
+ },
+ {
+  "family": "UD-SHU chi=0.35 complement",
+  "colour": "Orange",
+  "file": "udshu_chi035_complement/Orange.tif",
+  "shape_zyx": [
+   116,
+   116,
+   116
+  ],
+  "pitch_nm": 12.565660966971542,
+  "solid_value": 1,
+  "periodic": true,
+  "phi_solid": 0.6134354883349051,
+  "source": "UD_SHU_exact_complement_four_beetles_chi035_yp6/DB_exact_complement/unit_cell.tif",
+  "source_solid_value": 255,
+  "source_sha256": "5d0cc953f7fbb55cbd01a84830fd1c0224ee979dca90b9e3e0f87dc8a11aec80",
+  "note": "exact phase complement of chi=0.35, N=100 UD-SHU spheres"
+ }
+]

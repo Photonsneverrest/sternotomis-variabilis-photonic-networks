@@ -1,0 +1,89 @@
+{
+  "panels": {
+    "Blue": {
+      "Tomography\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectralDensity_Results\\Voxel126A\\DarkGreen\\spectral_density_radial.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Inverse MRJ\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_four_beetles_comparative_summary\\SpectralDensities\\Blue\\unit_cell\\spectral_density.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      }
+    },
+    "Green": {
+      "Tomography\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectralDensity_Results\\Voxel126A\\Turquoise\\spectral_density_radial.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Inverse MRJ\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_four_beetles_comparative_summary\\SpectralDensities\\Green\\unit_cell\\spectral_density.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      }
+    },
+    "Yellow": {
+      "Tomography\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectralDensity_Results\\Voxel126A\\Yellow\\spectral_density_radial.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Inverse MRJ\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_four_beetles_comparative_summary\\SpectralDensities\\Yellow\\unit_cell\\spectral_density.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      }
+    },
+    "Orange": {
+      "Tomography\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectralDensity_Results\\Voxel126A\\DB\\spectral_density_radial.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Inverse MRJ\nspectral\ndensity": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\MRJ_inverse_four_beetles_comparative_summary\\SpectralDensities\\Orange\\unit_cell\\spectral_density.csv",
+        "peak": null,
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      }
+    }
+  },
+  "preset": "spectral-density",
+  "axis": "q",
+  "x_limits": [
+    0.005,
+    0.06
+  ],
+  "normalization_range": null,
+  "created_utc": "2026-10-29T05:44:15.227101+00:00",
+  "script": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectraPlots\\plot_structural_colour_comparisons.py",
+  "sample_order": [
+    "Blue",
+    "Green",
+    "Yellow",
+    "Orange"
+  ],
+  "colors": {
+    "Blue": "#36808A",
+    "Green": "#9BD4B0",
+    "Yellow": "#E5B700",
+    "Orange": "#C47429"
+  },
+  "line_width": 3.2,
+  "font_size": 21.0,
+  "legend_size": 19.0,
+  "output_files": [
+    "spectral-density_q_absolute.png",
+    "spectral-density_q_absolute.pdf",
+    "spectral-density_q_absolute.svg"
+  ]
+}

@@ -1,0 +1,13 @@
+sample,patch,section,solid_volume_fraction,peak_k_rad_per_um,peak_structural_length_nm,low_k_alpha,low_k_alpha_stderr,low_k_r_squared,fit_status
+DB,DB,full,0.38664019201006916,19.397647146996803,323.91481603748866,1.3184143851095493,0.32221565889089626,0.6503785144670075,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+DB_UpperHalf,DB,upper,0.38349042199888494,19.334843093591157,324.96696646388864,1.0624390846817005,0.3380441276060562,0.5232501386949007,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+DB_LowerHalf,DB,lower,0.3897899620212534,19.334843093591157,324.96696646388864,1.4392099515459011,0.31358063285055093,0.7006429822267759,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+DarkGreen,DarkGreen,full,0.41084291187739463,28.276350632903057,222.20637269465448,,,,spectral peak too close to lowest accessible k
+DarkGreen_UpperHalf,DarkGreen,upper,0.4354286732602691,29.976328377332713,209.6048998425958,1.6283680685156388,0.45334069990274445,0.518110245360826,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+DarkGreen_LowerHalf,DarkGreen,lower,0.3862571504945202,26.550462277066117,236.6506933706727,-1.149387615847426,0.914060965515212,0.2833063300448146,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+Turquoise,Turquoise,full,0.3684701829233079,26.045849680961993,241.23556666965757,-0.6336831093741978,0.16940359129574983,0.7776866279214476,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+Turquoise_UpperHalf,Turquoise,upper,0.37212623280331614,26.045849680961993,241.23556666965757,1.0292564588538473,0.3352015020649029,0.4615323925429789,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+Turquoise_LowerHalf,Turquoise,lower,0.36481413304329974,26.045849680961993,241.23556666965757,1.0981820048367774,0.3434175322328356,0.4817664542028634,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"
+Yellow,Yellow,full,0.26960789977213484,19.415537222467485,323.6163509248016,,,,spectral peak too close to lowest accessible k
+Yellow_UpperHalf,Yellow,upper,0.26237268714037343,19.397443000352936,323.91822504983077,,,,spectral peak too close to lowest accessible k
+Yellow_LowerHalf,Yellow,lower,0.2768304156724423,19.397443000352936,323.91822504983077,1.0683067644757211,0.22040845596339748,0.7230158697123791,"fit completed; finite-volume diagnostic, not a binary proof of hyperuniformity"

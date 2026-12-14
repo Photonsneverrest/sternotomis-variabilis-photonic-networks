@@ -1,0 +1,11 @@
+{
+  "valid_reference_fraction": 1.0,
+  "physical_fraction": 1.0,
+  "minimum_R": 0.00127920820999612,
+  "maximum_R": 0.3955959999508021,
+  "minimum_T": 0.21412347732438122,
+  "maximum_T": 0.9960123226113029,
+  "minimum_A": 0.0012863305494759114,
+  "maximum_A": 0.5655623829582616,
+  "accepted": true
+}

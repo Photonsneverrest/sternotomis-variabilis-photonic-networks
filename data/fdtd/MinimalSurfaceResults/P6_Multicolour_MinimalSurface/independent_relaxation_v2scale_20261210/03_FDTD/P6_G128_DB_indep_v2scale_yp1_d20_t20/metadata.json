@@ -1,0 +1,80 @@
+{
+  "input": {
+    "path": "E:\\Rocca\\MinimalSurface\\P6_IndependentEvolver_FourColour\\DB\\volume522\\P6_G2_DB_independent_relaxed_g522.tif",
+    "sha256": "cbaa114453fba5eb3f27f988fe652f2aed225fbab92a0fdfcf39e7878c5227e5",
+    "shape_zyx": [
+      522,
+      522,
+      522
+    ],
+    "solid_fraction": 0.3866401927581983
+  },
+  "source_metadata": null,
+  "geometry": {
+    "cell_um_xyz": [
+      5.954816256550668,
+      5.954816256550668,
+      5.954816256550668
+    ],
+    "slab_y_periods": 1,
+    "slab_thickness_um": 5.954816256550668,
+    "source_y_um": 3.477408128275334,
+    "reflection_monitor_y_um": 3.227408128275334,
+    "transmission_monitor_y_um": -3.227408128275334,
+    "boundary_x": "periodic",
+    "boundary_y": "absorber",
+    "boundary_z": "periodic"
+  },
+  "solid_material": {
+    "mode": "tabulated",
+    "file": "E:\\Rocca\\MinimalSurface\\P6_IndependentEvolver_FourColour\\RI_FILES\\RI_DB.txt",
+    "fit": {
+      "method": "proven reciprocal-NA FastDispersionFitter procedure",
+      "fit_range_mode": "monitor",
+      "fit_interval_nm": [
+        365.0,
+        950.0
+      ],
+      "weighted_rms": 0.00022328597015131962,
+      "pole_count": 2,
+      "n_rmse": 0.0006234267909045457,
+      "k_rmse": 2.5392461865097447e-05,
+      "n_max_abs_error": 0.0028205660708866542,
+      "k_max_abs_error": 8.848139945129112e-05,
+      "minimum_imaginary_permittivity": 0.0011687930311799315,
+      "passive_over_fit_band": true
+    },
+    "max_poles": 6,
+    "lossless": false
+  },
+  "fluid_material": {
+    "mode": "fixed",
+    "n": 1.0,
+    "lossless": true
+  },
+  "environment_n": 1.0,
+  "numerics": {
+    "grid_dl_nm": 20.0,
+    "run_time_ps": 20.0,
+    "shutoff": 0.0,
+    "absorbing_boundary": "absorber",
+    "pml_layers": 12,
+    "absorber_layers": 40,
+    "air_buffer_um": 1.0,
+    "polarizations": "both"
+  },
+  "physics": {
+    "illumination": "normal incidence -y infinite plane wave",
+    "periodic_axes": [
+      "x",
+      "z"
+    ],
+    "finite_axis": "y",
+    "R": "reference-subtracted net flux above slab / incident reference flux",
+    "T": "sample flux below slab / reference flux below slab",
+    "A": "1-R-T",
+    "NA_limitation": "none; total power per periodic cell"
+  },
+  "python": "3.11.18",
+  "tidy3d": "2.12.0"
+}
