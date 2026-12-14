@@ -9,7 +9,7 @@ topology and FDTD reflectance/colour.
 
 Authors: Rocca Schwarz (Princeton University; Adolphe Merkle Institute, University of Fribourg),
 Sam Dawley (Princeton University). Advisor report for S. Torquato, December 2026:
-[`report/Claude_2.pdf`](report/Claude_2.pdf).
+[`report/Princeton_Report_Sal.pdf`](report/Princeton_Report_Sal.pdf).
 
 **Naming used everywhere:** Blue = Dark Green (DG), Green = Turquoise (T), Yellow (Y), Orange = Dark Brown (DB).
 **Notation:** S. Torquato, *Phys. Rep.* 745, 1 (2018); phase 1 = solid, phase 2 = void.
