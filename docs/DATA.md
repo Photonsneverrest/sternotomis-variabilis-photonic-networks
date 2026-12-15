@@ -17,6 +17,9 @@ original path and the SHA-256 of the original.
 | `skeletons_avizo/<code>/` | Avizo skeleton graphs (nodes, segments) used for the skeleton family | nm at 10 nm voxels (×1.26 applied in the analysis) |
 | `plot_metadata/` | metadata written by the legacy plotting script (peak positions of SAXS and spectra) | |
 | `spectral_density_half_volumes/Voxel126A/` | per-axis and half-volume peak lengths (12.6 nm voxels) | nm, rad/µm |
+| `saxs/` | USAXS I(q) of the four scales (ESRF ID02), sample IDs, detector mask, peak-normalised curves used by the paper | q in nm⁻¹; see `data/saxs/README.md` |
+| `segmentation/` | solid fraction vs local segmentation threshold (orange) and of the tomogram halves | percent; see `data/segmentation/README.md` |
+| `scale_geometry/` | scale length, width and thickness from SEM (V. Bauernfeind) | µm |
 | `provenance/` | minimal-surface scaling manifest (authoritative pitches) and archive checksums | |
 
 ## Tomography scale
@@ -33,7 +36,7 @@ would give 1.16–1.19 (`results/tables/scale_factor_SAXS_vs_tomography.csv`).
 | Tidy3D HDF5 field/monitor files of all runs | multi-GB | external drive; SHA-256 in the run logs and `HDF5_Migration_Manifest_*.csv` |
 | Raw FIB-SEM image stacks and segmentation | large | Avizo project of the FIB-SEM session |
 | Half-volume TIFFs (`*_UpperHalf.tif`, `*_LowerHalf.tif`) | ~150 MB | `SternotominisVaribailis/3D_Binary/` |
-| Raw single-spot microscope spectra, integrating-sphere and transmission spectra, SAXS curves | small | `SternotominisVaribailis/ViolaB_Measurements/` (measurements by V. Bauernfeind) |
+| Raw single-spot microscope spectra, integrating-sphere and transmission spectra (the SAXS curves are now in `data/saxs/`) | small | `SternotominisVaribailis/ViolaB_Measurements/` (measurements by V. Bauernfeind) |
 | Surface Evolver meshes and intermediate geometries of the minimal surfaces | multi-GB | `E:\Rocca\MinimalSurface\P6_IndependentEvolver_FourColour` |
 | MRJ and UD-SHU source configurations other than the N = 4000 pattern | medium | `SternotominisVaribailis/SamDawley_ReferenceStructures/` |
 

@@ -1,0 +1,17 @@
+colour,family,dE00_vs_tomo_hemispherical,dE00_vs_tomo_NA
+Blue,Inverse MRJ,8.4,12.6
+Blue,Inverse UD-SHU,7.6,12.9
+Blue,UD-SHU minimal surface,14.3,16.4
+Blue,UD-SHU χ=0.35 complement,14.9,16.5
+Green,Inverse MRJ,13.8,13.4
+Green,Inverse UD-SHU,13.3,13.1
+Green,UD-SHU minimal surface,16.3,16.1
+Green,UD-SHU χ=0.35 complement,23.2,21.7
+Yellow,Inverse MRJ,6.8,17.3
+Yellow,Inverse UD-SHU,7.1,17.4
+Yellow,UD-SHU minimal surface,6.0,16.7
+Yellow,UD-SHU χ=0.35 complement,12.3,13.0
+Orange,Inverse MRJ,8.2,19.8
+Orange,Inverse UD-SHU,8.0,19.7
+Orange,UD-SHU minimal surface,8.0,20.3
+Orange,UD-SHU χ=0.35 complement,10.5,20.2

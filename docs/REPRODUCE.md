@@ -1,6 +1,6 @@
 # How every figure and table of the report is produced
 
-Report: `report/Claude_2.tex` (compiled: `report/Claude_2.pdf`). Levels as in the README:
+Report: `report/Princeton_Report_Sal.tex` (compiled: `report/Princeton_Report_Sal.pdf`). Levels as in the README:
 
 - **1**: recomputed from `data/` by `scripts/` (path-independent, verified against `results/reference_20261213/`).
 - **2**: drawn by the original script in `legacy/` from archived FDTD outputs (`data/fdtd/`) or other inputs.
@@ -57,5 +57,5 @@ Report: `report/Claude_2.tex` (compiled: `report/Claude_2.pdf`). Levels as in th
 
 ```bash
 cd report
-latexmk -pdf Claude_2.tex      # pdfLaTeX + Biber; figures are read from report/figures/
+latexmk -pdf Princeton_Report_Sal.tex      # pdfLaTeX + Biber; figures are read from report/figures/
 ```

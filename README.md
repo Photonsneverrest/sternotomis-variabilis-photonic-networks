@@ -14,6 +14,18 @@ Sam Dawley (Princeton University). Advisor report for S. Torquato, December 2026
 **Naming used everywhere:** Blue = Dark Green (DG), Green = Turquoise (T), Yellow (Y), Orange = Dark Brown (DB).
 **Notation:** S. Torquato, *Phys. Rep.* 745, 1 (2018); phase 1 = solid, phase 2 = void.
 
+## Paper
+
+This repository also reproduces the paper *Disordered Photonic Networks of a Longhorn Beetle: Correlation Length
+Sets Hue, Pigment Sets Saturation* (V. Bauernfeind, R. Schwarz et al., submitted). All of its level-1 figures and tables
+are regenerated and checked against `results/reference_paper_v1/` by
+
+```bash
+python scripts/paper/make_all_paper_figures.py      # writes results/paper/{figures/main,tables,si}
+```
+
+`docs/REPRODUCE_PAPER.md` maps every figure and table of the paper and its Supporting Information to script, inputs and level.
+
 ## Quick start
 
 ```bash
@@ -47,13 +59,19 @@ data/            inputs (see docs/DATA.md and data/PROVENANCE.csv)
   fdtd/          processed FDTD outputs of every run used in the report (spectra.csv, metadata.json, qc.json)
   materials/     sample-specific complex refractive indices and chitin
   measured/      averaged 100x microspectrophotometry
+  saxs/          USAXS curves of the four scales (ESRF ID02) + sample IDs + mask
+  segmentation/  solid fraction vs segmentation threshold; halves of the tomograms
+  scale_geometry/ scale length, width, thickness (SEM)
   point_patterns/, skeletons_avizo/, plot_metadata/, spectral_density_half_volumes/, provenance/
 src/svar/        estimators: spectral density, Minkowski functionals, skeleton networks, colour
 scripts/         numbered pipeline (00 = maintainer collection step, 10-50 analysis, 90 verification)
-results/         reference_20261213/ (tables behind the report); tables/, figures/, cache/ are regenerated
-legacy/          original project scripts exactly as used (hard-coded Windows paths; see legacy/README.md)
+  paper/         figures, tables and SI tables of the paper (make_all_paper_figures.py runs all)
+results/         reference_20261213/ (tables behind the report), reference_paper_v1/ (additional tables behind the paper);
+                 tables/, figures/, cache/, paper/ are regenerated
+legacy/          original project scripts exactly as used (hard-coded Windows paths; see legacy/README.md),
+                 incl. viola_bauernfeind/ (optics, USAXS and scale-geometry scripts)
 report/          LaTeX source, bibliography, all figures, compiled PDF
-docs/            REPRODUCE.md (figure -> script -> input map), DATA.md, FDTD_SETUP.md
+docs/            REPRODUCE.md (report), REPRODUCE_PAPER.md (paper): figure -> script -> input; DATA.md, FDTD_SETUP.md
 tests/           unit tests of the estimators
 ```
 

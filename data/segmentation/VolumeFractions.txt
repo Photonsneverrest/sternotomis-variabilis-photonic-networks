@@ -1,0 +1,19 @@
+DB
+Full = 38.664 %
+Upper = 38.349 %
+Lower = 38.979 %
+
+DG
+Full = 41.077 %
+Upper = 43.543 %
+Lower = 38.626 %
+
+Turquoise
+Full = 36.847 %
+Upper = 37.212 %
+Lower = 36.481 %
+
+Yellow
+Full = 26.961 %
+Upper = 26.237 %
+Lower = 27.683 %

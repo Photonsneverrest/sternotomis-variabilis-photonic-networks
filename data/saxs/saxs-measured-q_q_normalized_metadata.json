@@ -1,0 +1,132 @@
+{
+  "panels": {
+    "Blue": {
+      "SAXS": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\SAXS\\Beetle_eiger2_00394_norm_cavehv_azim_00010_c.dat",
+        "peak": {
+          "peak_x": 0.0306538838,
+          "peak_value": 860.099365,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Measured\nreflectance": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\Lightmicroscope\\processed_spectra\\average_csv\\darkgreen_100x_average_std.csv",
+        "peak": {
+          "peak_x": 0.03011071254779705,
+          "peak_value": 0.28012,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": "q=4*pi*n_eff(lambda)/lambda"
+      }
+    },
+    "Green": {
+      "SAXS": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\SAXS\\Beetle_eiger2_00404_norm_cavehv_azim_00009_c.dat",
+        "peak": {
+          "peak_x": 0.028534603,
+          "peak_value": 3784.06104,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Measured\nreflectance": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\Lightmicroscope\\processed_spectra\\average_csv\\turquoise_100x_average_std.csv",
+        "peak": {
+          "peak_x": 0.028550758679355307,
+          "peak_value": 0.8225100000000001,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": "q=4*pi*n_eff(lambda)/lambda"
+      }
+    },
+    "Yellow": {
+      "SAXS": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\SAXS\\Beetle_eiger2_00406_norm_cavehv_azim_00001_c.dat",
+        "peak": {
+          "peak_x": 0.02111712,
+          "peak_value": 4121.03027,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Measured\nreflectance": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\Lightmicroscope\\processed_spectra\\average_csv\\yellow_100x_average_std.csv",
+        "peak": {
+          "peak_x": 0.020580158059489994,
+          "peak_value": 1.19627,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": "q=4*pi*n_eff(lambda)/lambda"
+      }
+    },
+    "Orange": {
+      "SAXS": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\SAXS\\Beetle_eiger2_00400_norm_cavehv_azim_00021_c.dat",
+        "peak": {
+          "peak_x": 0.0205116111,
+          "peak_value": 8229.08301,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": null
+      },
+      "Measured\nreflectance": {
+        "path": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\ViolaB_Measurements\\Lightmicroscope\\processed_spectra\\average_csv\\orange_100x_average_std.csv",
+        "peak": {
+          "peak_x": 0.019127842711641863,
+          "peak_value": 0.67774,
+          "norm_min": 0.015,
+          "norm_max": 0.04
+        },
+        "x_unit": "nm^-1",
+        "q_mapping": "q=4*pi*n_eff(lambda)/lambda"
+      }
+    }
+  },
+  "preset": "saxs-measured-q",
+  "axis": "q",
+  "x_limits": [
+    0.015,
+    0.042
+  ],
+  "normalization_range": [
+    0.015,
+    0.04
+  ],
+  "created_utc": "2026-10-29T06:16:23.446268+00:00",
+  "script": "C:\\Users\\SchwarzN\\OneDrive - Universit\u00e9 de Fribourg\\Institution\\P6_Princeton\\SternotominisVaribailis\\SpectraPlots\\plot_structural_colour_comparisons.py",
+  "sample_order": [
+    "Blue",
+    "Green",
+    "Yellow",
+    "Orange"
+  ],
+  "colors": {
+    "Blue": "#36808A",
+    "Green": "#9BD4B0",
+    "Yellow": "#E5B700",
+    "Orange": "#C47429"
+  },
+  "line_width": 3.2,
+  "font_size": 21.0,
+  "legend_size": 19.0,
+  "output_files": [
+    "saxs-measured-q_q_normalized.png",
+    "saxs-measured-q_q_normalized.pdf",
+    "saxs-measured-q_q_normalized.svg"
+  ]
+}

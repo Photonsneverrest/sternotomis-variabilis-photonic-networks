@@ -1,0 +1,6 @@
+IDS = {
+    "DB": ("00400", "norm_cavehv", "00021"),
+    "DarkGreen": ("00394", "norm_cavehv", "00010"),
+    "Turquoise": ("00404", "norm_cavehv", "00009"),
+    "Yellow": ("00406", "norm_cavehv", "00001"),
+}

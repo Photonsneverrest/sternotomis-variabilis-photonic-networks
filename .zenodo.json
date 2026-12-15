@@ -1,0 +1,13 @@
+{
+  "title": "Data and code for: Disordered Photonic Networks of a Longhorn Beetle: Correlation Length Sets Hue, Pigment Sets Saturation",
+  "upload_type": "software",
+  "description": "Data, analysis code and reference tables that reproduce every figure and number of the paper on the four structural colours of the longhorn beetle Sternotomis variabilis: FIB-SEM tomograms, skeleton networks, model microstructures (inverse MRJ, inverse UD-SHU, UD-SHU minimal surfaces), processed FDTD spectra with run metadata, microspectrophotometry, USAXS curves, complex refractive indices, structural descriptors, colorimetry and the single-scattering model. Code: MIT licence; data and report: CC BY 4.0 (see LICENSE and LICENSE-DATA).",
+  "creators": [
+    {"name": "Schwarz, Rocca", "affiliation": "Adolphe Merkle Institute, University of Fribourg; Princeton University"},
+    {"name": "Bauernfeind, Viola", "affiliation": "Adolphe Merkle Institute, University of Fribourg"},
+    {"name": "Dawley, Sam", "affiliation": "Princeton University"}
+  ],
+  "license": "MIT",
+  "keywords": ["structural color", "disordered photonic network", "longhorn beetle", "Sternotomis variabilis", "spectral density", "hyperuniformity", "FIB-SEM tomography", "USAXS", "FDTD", "Minkowski functionals"],
+  "access_right": "open"
+}

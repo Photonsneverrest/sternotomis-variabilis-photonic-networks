@@ -1,0 +1,28 @@
+name: paper-light
+# Regenerates the paper's segmentation table and SI colour tables (seconds) and compares the
+# segmentation tables with results/reference_paper_v1/. The full paper run (make_all_paper_figures.py)
+# needs results/cache from scripts/10 and is run locally.
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  paper-tables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python scripts/paper/segmentation_sensitivity.py --repo . --out results/paper
+      - run: python scripts/paper/make_si_tables.py --repo . --out results/paper
+      - name: compare segmentation tables with the paper reference
+        run: |
+          python - <<'EOF'
+          import sys, pandas as pd, numpy as np
+          bad = 0
+          for n in ["segmentation_sensitivity.csv", "segmentation_halves.csv"]:
+              a = pd.read_csv(f"results/paper/tables/{n}"); b = pd.read_csv(f"results/reference_paper_v1/{n}")
+              num = [c for c in b.columns if pd.api.types.is_numeric_dtype(b[c])]
+              ok = a.shape == b.shape and all(np.allclose(a[c], b[c], rtol=1e-6, equal_nan=True) for c in num)
+              print(("OK   " if ok else "DIFF ") + n); bad += not ok
+          sys.exit(bad)
+          EOF

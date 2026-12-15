@@ -19,3 +19,4 @@ report/*.fls
 report/*.fdb_latexmk
 .DS_Store
 Thumbs.db
+results/paper/
