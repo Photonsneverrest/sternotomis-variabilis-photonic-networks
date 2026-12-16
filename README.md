@@ -7,6 +7,8 @@ packings, ultradense stealthy hyperuniform (UD-SHU) packings and UD-SHU-based mi
 surfaces, compared through spectral densities, Minkowski functionals, network
 topology and FDTD reflectance/colour.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25305241.svg)](https://doi.org/10.5281/zenodo.25305241)
+
 Authors: Rocca Schwarz (Princeton University; Adolphe Merkle Institute, University of Fribourg),
 Sam Dawley (Princeton University). Advisor report for S. Torquato, December 2026:
 [`report/Princeton_Report_Sal.pdf`](report/Princeton_Report_Sal.pdf).
@@ -15,9 +17,6 @@ Sam Dawley (Princeton University). Advisor report for S. Torquato, December 2026
 **Notation:** S. Torquato, *Phys. Rep.* 745, 1 (2018); phase 1 = solid, phase 2 = void.
 
 ## Paper
-
-The repository DOI is 10.5281/zenodo.25305242.
-
 
 This repository also reproduces the paper "Full-visible range color patterns in *Sternotomis variabilis* longhorn beetles"
 (V. Bauernfeind, R. Schwarz, S. Dawley, U. Steiner, S. Torquato, B. D. Wilts, submitted). All of its level-1 figures and tables
@@ -80,4 +79,9 @@ tests/           unit tests of the estimators
 
 ## Citation
 
-See `CITATION.cff`. Code: MIT licence (`LICENSE`). Data and report: CC BY 4.0 (`LICENSE-DATA`).
+If you use this repository, please cite the archived dataset:
+
+https://doi.org/10.5281/zenodo.25305241
+
+See `CITATION.cff` for the complete citation metadata.
+Code: MIT licence (`LICENSE`). Data and report: CC BY 4.0 (`LICENSE-DATA`).
