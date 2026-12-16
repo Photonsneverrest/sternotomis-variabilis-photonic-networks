@@ -24,4 +24,5 @@ authors:
     given-names: "Bodo D."
     affiliation: "University of Salzburg"
 repository-code: "https://github.com/Photonsneverrest/sternotomis-variabilis-photonic-networks"
+doi: "10.5281/zenodo.25305242"
 keywords: [structural colour, disordered photonic network, longhorn beetle, spectral density, hyperuniformity, stealthy hyperuniform, Minkowski functionals, FDTD, USAXS, FIB-SEM tomography]

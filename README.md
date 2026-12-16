@@ -16,6 +16,9 @@ Sam Dawley (Princeton University). Advisor report for S. Torquato, December 2026
 
 ## Paper
 
+The repository DOI is 10.5281/zenodo.25305242.
+
+
 This repository also reproduces the paper "Full-visible range color patterns in *Sternotomis variabilis* longhorn beetles"
 (V. Bauernfeind, R. Schwarz, S. Dawley, U. Steiner, S. Torquato, B. D. Wilts, submitted). All of its level-1 figures and tables
 are regenerated and checked against `results/reference_paper_v1/` by
