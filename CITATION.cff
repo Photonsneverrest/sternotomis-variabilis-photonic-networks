@@ -1,18 +1,27 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper and this archive."
-title: "Data and code for: Disordered Photonic Networks of a Longhorn Beetle: Correlation Length Sets Hue, Pigment Sets Saturation"
+title: "Data and code for: Full-visible range color patterns in Sternotomis variabilis longhorn beetles"
 version: 1.1.0
-date-released: 2026-12-15
+date-released: 2026-12-16
 license: MIT
 authors:
-  - family-names: Schwarz
-    given-names: Rocca
-    affiliation: "Adolphe Merkle Institute, University of Fribourg; Princeton University"
   - family-names: Bauernfeind
-    given-names: Viola
+    given-names: "Viola"
     affiliation: "Adolphe Merkle Institute, University of Fribourg"
+  - family-names: Schwarz
+    given-names: "Rocca"
+    affiliation: "Adolphe Merkle Institute, University of Fribourg; Princeton University"
   - family-names: Dawley
-    given-names: Sam
+    given-names: "Sam"
     affiliation: "Princeton University"
+  - family-names: Steiner
+    given-names: "Ullrich"
+    affiliation: "Adolphe Merkle Institute, University of Fribourg"
+  - family-names: Torquato
+    given-names: "Salvatore"
+    affiliation: "Princeton University"
+  - family-names: Wilts
+    given-names: "Bodo D."
+    affiliation: "University of Salzburg"
 repository-code: "https://github.com/Photonsneverrest/sternotomis-variabilis-photonic-networks"
 keywords: [structural colour, disordered photonic network, longhorn beetle, spectral density, hyperuniformity, stealthy hyperuniform, Minkowski functionals, FDTD, USAXS, FIB-SEM tomography]

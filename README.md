@@ -16,8 +16,8 @@ Sam Dawley (Princeton University). Advisor report for S. Torquato, December 2026
 
 ## Paper
 
-This repository also reproduces the paper *Disordered Photonic Networks of a Longhorn Beetle: Correlation Length
-Sets Hue, Pigment Sets Saturation* (V. Bauernfeind, R. Schwarz et al., submitted). All of its level-1 figures and tables
+This repository also reproduces the paper "Full-visible range color patterns in *Sternotomis variabilis* longhorn beetles"
+(V. Bauernfeind, R. Schwarz, S. Dawley, U. Steiner, S. Torquato, B. D. Wilts, submitted). All of its level-1 figures and tables
 are regenerated and checked against `results/reference_paper_v1/` by
 
 ```bash

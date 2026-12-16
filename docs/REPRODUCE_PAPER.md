@@ -13,23 +13,31 @@ One command for all level-1 items:
 python scripts/paper/make_all_paper_figures.py      # writes results/paper/{figures/main,tables,si}
 ```
 
-## Main text
+## Main text (v3, 15 Dec 2026)
+
+All five main figures and SI Fig. S1 are composed at final size (178 mm wide) by **one script with one style sheet**:
+`scripts/paper/make_paper_figures.py` + `scripts/paper/svar_paper.mplstyle`. It writes `results/paper/figures/{main,si}/*.pdf`
+(vector, for Overleaf) and `*.svg` (editable text, for Illustrator), `results/paper/figures/PROVENANCE_figures.csv`
+(inputs per panel) and the tables `figure_of_merit_all_families.csv`, `rosch_macadam_max_chroma_D65_2deg.csv`,
+`scale_geometry_summary.csv`. Each figure's drawing code carries `# Shows:` / `# Methods:` comments.
+
+```bash
+python scripts/paper/make_paper_figures.py --repo . --out results/paper          # all; --only 2 for one figure
+python scripts/paper/absorbance_melanin_fits.py --transmission-dir <P6>/SternotominisVaribailis/OpticalComputations/Transmission
+```
 
 | Item | File in the Overleaf project | Level | Produced by | Inputs |
 |---|---|---|---|---|
-| Fig. 1a–c (beetle, scales, k-space) | `figures/main/Fig1_optics_INTERIM.jpg` | 2\* | photographs and micrographs (V. Bauernfeind) | raw micrographs, not included |
-| Fig. 1d (MSP spectra) | same | 2 | `legacy/viola_bauernfeind/Read_and_pot_MSP_reflectance_Svariabilis.py` | `data/measured/microspectrophotometry_100x/` |
-| Fig. 2a (SEM, scale geometry) | `figures/main/Fig2a_SEM_scale_geometry_INTERIM.jpg` | 2 | `legacy/viola_bauernfeind/ScaleGeometry_Statistics_Boxplot.py` | `data/scale_geometry/Svariabilis_scale_geometry_analysis.xlsx`; SEM images not included |
-| Fig. 2b (network renders) | `figures/main/Fig2b_skeleton_renders.png` | 2\* | `legacy/prepare_skeleton_render_meshes.py`, then Blender 5.2: `legacy/render_skeletons_blender.py --engine cycles --samples 256 --resolution 1800 --transparent` | `data/skeletons_avizo/` |
-| Fig. 2c (USAXS) | `figures/main/Fig2c_USAXS_INTERIM.jpg` | 2 (1D) / 2\* (2D) | `legacy/viola_bauernfeind/Analyze_SAXS_data_Svariabilis.py` | `data/saxs/*.dat`; 2D patterns need the raw ID02 h5 files |
-| Fig. 2d (USAXS vs tomogram) | `figures/main/Fig2d_SAXS_vs_tomogram_calibration.png` | 1 | `scripts/paper/make_new_figures.py` | `data/saxs/saxs-measured-q_q_normalized_plotted_data.csv`, `results/cache/spectral_densities.npz` (from `scripts/10`) |
-| Table 1 | in `sections/02_results.tex` | 1 | `scripts/10`–`30` (structure, colour) and `scripts/paper/make_new_figures.py` (peaks) | `results/reference_20261213/`, `results/reference_paper_v1/` |
-| Fig. 3 (single scattering) | `figures/main/Fig3_single_scattering.png` | 1 | `scripts/paper/make_new_figures.py` | `data/saxs`, `data/measured`, `data/fdtd/FDTD_Reciprocal_NA`, `data/materials` |
-| Fig. 4a (n, κ) | `figures/main/Fig4a_refractive_index.png` | 1 (plot) / 2\* (retrieval) | `scripts/paper/make_new_figures.py`; retrieval `legacy/Plot_attenuation_simulation_experiment_and_RI.py` | `data/materials/RI_*.txt`; transmission spectra not included |
-| Fig. 4b (absorbing vs lossless) | `figures/main/Fig4b_tomogram_absorbing_vs_lossless.png` | 1 | `scripts/50_figures.py` | `data/fdtd/FDTD_Reciprocal_NA` |
-| Fig. 4c (CIELAB, beetle) | `figures/main/Fig4c_CIELAB_beetle.png` | 1 | `scripts/paper/make_new_figures.py` | `results/reference_20261213/CIELAB_all_families.csv` |
-| Fig. 5a, 5b (spectral densities, Minkowski, networks) | `figures/main/Fig5a_*.png`, `Fig5b1_*.png`, `Fig5b2_*.png` | 1 | `scripts/10_structure_analysis.py` → `scripts/50_figures.py` | `data/structures/` |
-| Fig. 5c, 5d (models vs tomogram) | `figures/main/Fig5c_*.png`, `Fig5d_*.png` | 1 | `scripts/paper/make_new_figures.py` | `data/fdtd/`, `results/reference_20261213/` |
+| Fig. 1a–c (beetle, scales, k-space) | `figures/main/Fig1.pdf` | 1 (layout) / 2\* (images) | `make_paper_figures.py` (`fig1`) | `data/images/Fig1{a,b,c}_*.jpg` = crops of V. Bauernfeind's 600-ppi Fig1.png (`data/images/README.md`) |
+| Fig. 1d (MSP mean ± SD) | same | 1 | `make_paper_figures.py` (`fig1`) | `data/measured/microspectrophotometry_100x/{darkgreen,turquoise,yellow,orange,elytra}_100x_average_std.csv` |
+| Fig. 2a (SEM) | `figures/main/Fig2.pdf` | 2\* | `make_paper_figures.py` (`fig2`) | `data/images/Fig2a_*.jpg` (crops of FigScaleDimensions.png) |
+| Fig. 2b (tomogram renders) | same | 2\* (Blender) | `scripts/paper/prepare_tomogram_render_meshes.py` → `scripts/paper/render_skeletons_blender.py` (`scripts/paper/render_tomograms_all.bat`) | `data/structures/tomography/*.tif` → `data/images/renders/*_tomogram_render.png`, `render_manifest.json` (scale bars) |
+| Fig. 2c (USAXS 2D + 1D) | same | 2\* (2D) / 1 (1D) | `make_paper_figures.py` (`fig2`) | `data/images/Fig2c_USAXS_2D.jpg`; `data/saxs/Beetle_eiger2_*_c.dat` |
+| Fig. 2d (USAXS vs tomogram) | same | 1 | `make_paper_figures.py` (`fig2`) | `data/saxs/saxs-measured-q_q_normalized_plotted_data.csv`, `results/cache/spectral_densities.npz` |
+| Table 1 | in `sections/02_results.tex` | 1 | `scripts/10`–`30`; `make_new_figures.py` (peaks); `make_paper_figures.py` (η_C, η_L, scale thickness) | `results/reference_20261213/`, `results/reference_paper_v1/`, `results/paper/tables/` |
+| Fig. 3 (single scattering) | `figures/main/Fig3.pdf` | 1 | `make_paper_figures.py` (`fig3`; model `make_new_figures.single_scattering`) | `data/saxs`, `data/measured`, `data/fdtd/FDTD_Reciprocal_NA`, `data/materials` |
+| Fig. 4 (n, κ; absorbing vs lossless; CIELAB; η_C, η_L) | `figures/main/Fig4.pdf` | 1 (plot) / 2\* (n, κ retrieval) | `make_paper_figures.py` (`fig4`); retrieval `OpticalComputations/RI_Calcs.py` | `data/materials/RI_*.txt`, `data/fdtd/FDTD_Reciprocal_NA`, `results/reference_20261213/CIELAB_all_families.csv` |
+| Fig. 5 (χ̃V; spectra; M_V, X_V, ⟨Z⟩ ± SD; CIELAB) | `figures/main/Fig5.pdf` | 1 | `make_paper_figures.py` (`fig5`) | `results/cache/spectral_densities.npz`, `data/fdtd/`, `results/reference_20261213/` |
 
 ## Supporting Information
 
@@ -38,7 +46,9 @@ File names in the Overleaf folder `figures/si/` keep the older numbering of the 
 
 | Item (label) | Files | Level | Produced by |
 |---|---|---|---|
-| Fig. S1 (`fig:S:geometry`) | `FigS01_scale_geometry.png` | 2 | `legacy/viola_bauernfeind/ScaleGeometry_Statistics_Boxplot.py` |
+| Fig. S1 (`fig:S:geometry`) | `FigS01_scale_geometry.pdf` | 1 | `scripts/paper/make_paper_figures.py` (`figS1`) from `data/scale_geometry/Svariabilis_scale_geometry_analysis.xlsx` |
+| Fig. S2b (`fig:S:abs_mel`) | `FigS02b_absorbance_melanin_fits.pdf` | 2\* | `scripts/paper/absorbance_melanin_fits.py` (transmission spectra not in the repository yet; see REPO_COMMANDS v3) |
+| Table S_fom (`tab:S:fom`) | `si/table_S_figure_of_merit.tex` | 1 | `scripts/paper/make_paper_figures.py` (`write_fom_table`) |
 | Fig. S2 (`fig:S:nk`) | `FigS02_attenuation_and_refractive_index.png` | 2\* | `legacy/Plot_attenuation_simulation_experiment_and_RI.py` (transmission spectra not included) |
 | Fig. S3 (`fig:S:halves`) | `FigS03_half_volume_axis_lengths.png` | 2 | `legacy/SternotominisVaribailis/analyze_spectral_density_principal_axes.py` (half-volume TIFFs not included; results in `data/spectral_density_half_volumes/`) |
 | Fig. S4 (`fig:S:skel`) | `FigS04_skeleton_vs_tomogram.png` | 2 | `legacy/SternotominisVaribailis/SpectraPlots/plot_structural_colour_comparisons.py` |

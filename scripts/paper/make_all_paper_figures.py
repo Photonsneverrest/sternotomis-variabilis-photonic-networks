@@ -8,7 +8,8 @@ Usage (repository root, environment.yml active):
 
 Steps
   1. results/cache/spectral_densities.npz          <- scripts/10_structure_analysis.py --skip-network (only if missing)
-  2. results/paper/figures/main/*.png, tables/*.csv <- scripts/paper/make_new_figures.py
+  2. results/paper/figures/main/*.png, tables/*.csv <- scripts/paper/make_new_figures.py (panels, reference tables)
+     results/paper/figures/{main,si}/*.pdf|svg        <- scripts/paper/make_paper_figures.py (composed figures, v3)
   3. results/paper/si/table_S3_*.tex, table_S4_*.tex <- scripts/paper/make_si_tables.py
   4. results/paper/si/table_S_segmentation.tex, tables/segmentation_*.csv <- scripts/paper/segmentation_sensitivity.py
   5. compare results/paper/tables/*.csv with results/reference_paper_v1/*.csv (numeric columns, relative tolerance)
@@ -68,6 +69,7 @@ def main():
     if not (ROOT / "results" / "cache" / "spectral_densities.npz").exists():
         run([ROOT / "scripts" / "10_structure_analysis.py", "--skip-network"])
     run([HERE / "make_new_figures.py", "--repo", ROOT, "--out", out])
+    run([HERE / "make_paper_figures.py", "--repo", ROOT, "--out", out])     # final composed figures (v3)
     run([HERE / "make_si_tables.py", "--repo", ROOT, "--out", out])
     run([HERE / "segmentation_sensitivity.py", "--repo", ROOT, "--out", out])
     print("\n=== comparison with results/reference_paper_v1/")

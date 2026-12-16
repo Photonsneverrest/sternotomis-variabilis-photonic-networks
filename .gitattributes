@@ -8,3 +8,5 @@
 *.bat  text eol=crlf
 *.edf  binary
 *.xlsx binary
+*.edf  binary
+*.xlsx binary

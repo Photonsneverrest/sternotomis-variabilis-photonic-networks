@@ -1,0 +1,104 @@
+{
+  "coordinate_units": "um",
+  "physical_voxel_nm": 12.6,
+  "surface_step": 2,
+  "smooth_sigma_voxels": 0.8,
+  "largest_component_only": true,
+  "script": "scripts/paper/prepare_tomogram_render_meshes.py",
+  "samples": {
+    "DarkGreen": {
+      "paper_colour": "Blue",
+      "source_tif": "data/structures/tomography/Blue.tif",
+      "color_hex": "#36808A",
+      "input_shape_zyx": [
+        258,
+        150,
+        290
+      ],
+      "solid_fraction": 0.41084291187739463,
+      "solid_fraction_rendered": 0.4103674596810122,
+      "vertex_count": 597204,
+      "triangle_count": 1210132,
+      "physical_size_um_xyz": [
+        3.654,
+        1.89,
+        3.2508
+      ],
+      "mesh_extent_um": 3.654,
+      "surface_step_rendered": 2
+    },
+    "Turquoise": {
+      "paper_colour": "Green",
+      "source_tif": "data/structures/tomography/Green.tif",
+      "color_hex": "#9BD4B0",
+      "input_shape_zyx": [
+        296,
+        288,
+        234
+      ],
+      "solid_fraction": 0.3684701829233079,
+      "solid_fraction_rendered": 0.36721221421742256,
+      "vertex_count": 972053,
+      "triangle_count": 1967174,
+      "physical_size_um_xyz": [
+        2.9484,
+        3.6288,
+        3.7296
+      ],
+      "mesh_extent_um": 3.7296,
+      "surface_step_rendered": 2
+    },
+    "Yellow": {
+      "paper_colour": "Yellow",
+      "source_tif": "data/structures/tomography/Yellow.tif",
+      "color_hex": "#E5B700",
+      "input_shape_zyx": [
+        518,
+        359,
+        404
+      ],
+      "solid_fraction": 0.26960789977213484,
+      "solid_fraction_rendered": 0.261047104161917,
+      "vertex_count": 2347597,
+      "triangle_count": 4724126,
+      "physical_size_um_xyz": [
+        5.0904,
+        4.5234,
+        6.5268
+      ],
+      "mesh_extent_um": 6.5205,
+      "surface_step_rendered": 3
+    },
+    "DB": {
+      "paper_colour": "Orange",
+      "source_tif": "data/structures/tomography/Orange.tif",
+      "color_hex": "#C47429",
+      "input_shape_zyx": [
+        339,
+        206,
+        385
+      ],
+      "solid_fraction": 0.38664019201006916,
+      "solid_fraction_rendered": 0.3804247847120946,
+      "vertex_count": 959004,
+      "triangle_count": 1927164,
+      "physical_size_um_xyz": [
+        4.851,
+        2.5956,
+        4.2714
+      ],
+      "mesh_extent_um": 4.8557,
+      "surface_step_rendered": 2
+    }
+  },
+  "note": "Draft renders made in the cloud container: Cycles, 40 samples, 1000 px, decimate 0.6, transparent background; Yellow meshed with --surface-step 3 because of memory. Re-render at full quality with scripts/paper/render_tomograms_all.bat.",
+  "render": {
+    "script": "legacy/render_skeletons_blender.py (P6 root render_skeletons_blender.py)",
+    "engine": "cycles",
+    "samples": 40,
+    "resolution_px": 1000,
+    "decimate_ratio": 0.6,
+    "transparent": true,
+    "camera": "orthographic, ortho_scale = 1.55 * mesh_extent_um, default elevation/azimuth"
+  }
+}

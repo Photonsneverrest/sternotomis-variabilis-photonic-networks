@@ -1,13 +1,46 @@
 {
-  "title": "Data and code for: Disordered Photonic Networks of a Longhorn Beetle: Correlation Length Sets Hue, Pigment Sets Saturation",
+  "title": "Data and code for: Full-visible range color patterns in Sternotomis variabilis longhorn beetles",
+  "version": "1.1.0",
   "upload_type": "software",
-  "description": "Data, analysis code and reference tables that reproduce every figure and number of the paper on the four structural colours of the longhorn beetle Sternotomis variabilis: FIB-SEM tomograms, skeleton networks, model microstructures (inverse MRJ, inverse UD-SHU, UD-SHU minimal surfaces), processed FDTD spectra with run metadata, microspectrophotometry, USAXS curves, complex refractive indices, structural descriptors, colorimetry and the single-scattering model. Code: MIT licence; data and report: CC BY 4.0 (see LICENSE and LICENSE-DATA).",
+  "description": "Data, analysis code and reference tables that reproduce every figure, table and number of the paper \"Full-visible range color patterns in Sternotomis variabilis longhorn beetles\" (V. Bauernfeind, R. Schwarz, S. Dawley, U. Steiner, S. Torquato, B. D. Wilts): FIB-SEM tomograms (126 % isotropic scale), skeleton networks, model microstructures (inverse MRJ, inverse UD-SHU, UD-SHU minimal surfaces), processed FDTD spectra with run metadata, microspectrophotometry, USAXS curves, complex refractive indices, structural descriptors, colorimetry and the single-scattering model. Code: MIT licence; data, figures and report: CC BY 4.0 (see LICENSE and LICENSE-DATA). docs/REPRODUCE_PAPER.md maps every figure and table to script and inputs.",
   "creators": [
-    {"name": "Schwarz, Rocca", "affiliation": "Adolphe Merkle Institute, University of Fribourg; Princeton University"},
-    {"name": "Bauernfeind, Viola", "affiliation": "Adolphe Merkle Institute, University of Fribourg"},
-    {"name": "Dawley, Sam", "affiliation": "Princeton University"}
+    {
+      "name": "Bauernfeind, Viola",
+      "affiliation": "Adolphe Merkle Institute, University of Fribourg"
+    },
+    {
+      "name": "Schwarz, Rocca",
+      "affiliation": "Adolphe Merkle Institute, University of Fribourg; Princeton University"
+    },
+    {
+      "name": "Dawley, Sam",
+      "affiliation": "Princeton University"
+    },
+    {
+      "name": "Steiner, Ullrich",
+      "affiliation": "Adolphe Merkle Institute, University of Fribourg"
+    },
+    {
+      "name": "Torquato, Salvatore",
+      "affiliation": "Princeton University"
+    },
+    {
+      "name": "Wilts, Bodo D.",
+      "affiliation": "University of Salzburg"
+    }
   ],
-  "license": "MIT",
-  "keywords": ["structural color", "disordered photonic network", "longhorn beetle", "Sternotomis variabilis", "spectral density", "hyperuniformity", "FIB-SEM tomography", "USAXS", "FDTD", "Minkowski functionals"],
-  "access_right": "open"
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "structural color",
+    "disordered photonic network",
+    "longhorn beetle",
+    "Sternotomis variabilis",
+    "spectral density",
+    "hyperuniformity",
+    "FIB-SEM tomography",
+    "USAXS",
+    "FDTD",
+    "Minkowski functionals"
+  ]
 }

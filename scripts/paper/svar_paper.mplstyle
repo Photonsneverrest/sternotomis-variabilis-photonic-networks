@@ -1,0 +1,38 @@
+# Style sheet for every data panel of the S. variabilis paper (scripts/paper/make_paper_figures.py).
+# Sizes are for the final print size: figures are drawn at 7.0 in (178 mm, full page width).
+font.family:          sans-serif
+font.sans-serif:      Arial, Helvetica, Liberation Sans, DejaVu Sans
+font.size:            7.5
+axes.labelsize:       7.5
+axes.titlesize:       7.5
+axes.titlelocation:   left
+axes.titlepad:        3.0
+legend.fontsize:      7
+legend.frameon:       False
+legend.handlelength:  1.6
+legend.handletextpad: 0.4
+legend.borderaxespad: 0.3
+xtick.labelsize:      7
+ytick.labelsize:      7
+xtick.direction:      out
+ytick.direction:      out
+xtick.major.size:     2.5
+ytick.major.size:     2.5
+xtick.minor.size:     1.5
+ytick.minor.size:     1.5
+xtick.major.width:    0.6
+ytick.major.width:    0.6
+axes.linewidth:       0.6
+axes.spines.top:      False
+axes.spines.right:    False
+lines.linewidth:      1.1
+lines.markersize:     4
+patch.linewidth:      0.6
+mathtext.default:     regular
+savefig.dpi:          450
+savefig.transparent:  False
+pdf.fonttype:         42
+ps.fonttype:          42
+svg.fonttype:         none
+svg.image_inline:     True
+image.interpolation:  none
